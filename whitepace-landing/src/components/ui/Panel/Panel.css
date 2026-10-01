@@ -1,0 +1,20 @@
+.panel {
+  grid-column: span var(--span);
+  background: var(--paper);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.panel__body {
+  padding: 16px;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-column: 1 / -1;
+  }
+}

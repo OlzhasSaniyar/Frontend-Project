@@ -1,0 +1,23 @@
+.section-header {
+  background: var(--section-header-bg);
+  color: var(--section-header-text);
+  padding: 10px 16px;
+  border-bottom: 3px solid var(--border);
+}
+
+.section-header h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.section-header p {
+  color: var(--section-header-subtext);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.section-header--center {
+  text-align: center;
+}

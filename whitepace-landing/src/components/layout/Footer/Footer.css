@@ -1,0 +1,35 @@
+.footer {
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+  border-top: 4px solid var(--accent);
+  margin-top: 40px;
+  padding: 28px 0;
+}
+
+.footer__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer__social {
+  display: flex;
+  gap: 20px;
+}
+
+.footer__social a:hover {
+  color: var(--accent);
+}
+
+.footer__copy {
+  color: var(--text-dim-on-dark);
+  font-size: 0.85rem;
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid #2c3040;
+}

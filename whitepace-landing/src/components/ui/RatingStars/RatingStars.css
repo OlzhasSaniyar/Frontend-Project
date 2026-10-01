@@ -1,0 +1,18 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating__star {
+  color: #b5b1a4;
+}
+
+.rating__star--on {
+  color: var(--accent);
+}
+
+.rating__count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

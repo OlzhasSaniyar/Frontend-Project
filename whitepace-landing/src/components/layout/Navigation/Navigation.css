@@ -1,0 +1,23 @@
+.nav ul {
+  display: flex;
+  gap: 6px;
+}
+
+.nav a {
+  display: block;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-on-dark);
+  background: #23252f;
+  border: 1px solid #4a4f63;
+  border-radius: var(--radius);
+}
+
+.nav a:hover {
+  background: var(--accent);
+  color: var(--text);
+  border-color: var(--accent);
+}

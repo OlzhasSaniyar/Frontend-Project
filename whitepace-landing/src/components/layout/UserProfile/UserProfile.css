@@ -1,0 +1,27 @@
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user__avatar {
+  border-radius: var(--radius);
+  border: 2px solid var(--accent);
+}
+
+.user__info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.user__name {
+  font-weight: 700;
+}
+
+.user__role {
+  color: var(--accent);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

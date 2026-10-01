@@ -1,0 +1,38 @@
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 6px 12px;
+}
+
+.link-grid a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  font-weight: 600;
+  color: var(--blue);
+  border: 2px solid transparent;
+}
+
+.link-grid a:hover {
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+  border-color: var(--accent);
+}
+
+.link-grid__icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: var(--surface-dark);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 700px) {
+  .link-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

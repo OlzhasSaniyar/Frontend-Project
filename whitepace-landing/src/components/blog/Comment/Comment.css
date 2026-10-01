@@ -1,0 +1,36 @@
+.comment {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-left: 6px solid var(--accent);
+}
+
+.comment__avatar {
+  border: 2px solid var(--border);
+  height: 48px;
+}
+
+.comment__head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.comment__role {
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.comment__date {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.comment p {
+  font-size: 0.92rem;
+}
