@@ -18,7 +18,7 @@ export default {
   },
   hero: {
     heading: 'ELIZA;BETH: wiki and devlog',
-    subheading: 'Items, bosses and development notes for a 2D metroidvania in one place',
+    subheading: 'Items, enemies and development notes for a 2D metroidvania in one place',
     readDevlog: 'Read the devlog',
     timerPrefix: 'Next devlog in:',
     timerDone: 'The new devlog is out!',
@@ -27,11 +27,11 @@ export default {
   panels: {
     about: {
       title: 'About the game',
-      subtitle: 'Guides and quick start',
+      subtitle: 'Main sections of the game',
     },
     locations: {
-      title: 'Locations',
-      subtitle: 'Zones of the world',
+      title: 'Magic',
+      subtitle: 'How mana works',
     },
     mechanics: {
       title: 'Mechanics',
@@ -41,8 +41,8 @@ export default {
       subtitle: 'Who you will meet in the world',
     },
     bosses: {
-      title: 'Bosses',
-      subtitle: 'Every fight in order',
+      title: 'Enemies',
+      subtitle: 'Machines and mutants',
     },
   },
   stats: {
@@ -52,7 +52,7 @@ export default {
   },
   wiki: {
     title: 'Wiki',
-    subtitle: 'Items, armor and bosses of the game with descriptions and player ratings',
+    subtitle: 'Items, armor, enemies and characters of the game with descriptions and player ratings',
     loading: 'Loading…',
     empty: 'Nothing found',
     loadError: 'Failed to load items',
@@ -63,7 +63,9 @@ export default {
     all: 'All',
     weapon: 'Weapons',
     armor: 'Armor',
-    boss: 'Bosses',
+    utility: 'Utilities',
+    enemy: 'Enemies',
+    character: 'Characters',
   },
   search: {
     label: 'Search',

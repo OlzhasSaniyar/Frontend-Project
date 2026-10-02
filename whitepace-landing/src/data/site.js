@@ -1,5 +1,5 @@
 import logoSrc from '../assets/logo.png';
-import logoDarkSrc  from '../assets/logo_dark.png';
+import logoDarkSrc  from '../assets/Logo_dark.png';
 
 import bannerSrc from '../assets/banner.png';
 import discordIcon from '../assets/icons/discord.svg';

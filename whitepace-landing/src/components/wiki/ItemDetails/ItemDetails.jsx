@@ -6,12 +6,16 @@ import FavoriteButton from '../../ui/FavoriteButton/FavoriteButton';
 import QuantitySelector from '../../ui/QuantitySelector/QuantitySelector';
 import './ItemDetails.css';
 
+const hideBrokenImage = (e) => {
+  e.currentTarget.style.visibility = 'hidden';
+};
+
 function ItemDetails({ item, isFavorite, onToggleFavorite, onClose, t }) {
   const [quantity, setQuantity] = useState(1);
 
   return (
     <>
-      <img src={item.imageUrl} alt={item.title} />
+      <img className="details__image" src={item.imageUrl} alt={item.title} onError={hideBrokenImage} />
       <p>{item.description}</p>
       {item.price !== null && (
         <div className="details__calc">

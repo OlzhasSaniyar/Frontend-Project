@@ -18,7 +18,7 @@ export default {
   },
   hero: {
     heading: 'ELIZA;BETH: вики и девлог',
-    subheading: 'Предметы, боссы и заметки о разработке 2D метроидвании в одном месте',
+    subheading: 'Предметы, враги и заметки о разработке 2D метроидвании в одном месте',
     readDevlog: 'Читать девлог',
     timerPrefix: 'До следующего девлога:',
     timerDone: 'Новый девлог уже вышел!',
@@ -27,11 +27,11 @@ export default {
   panels: {
     about: {
       title: 'Об игре',
-      subtitle: 'Руководства и быстрый старт',
+      subtitle: 'Основные разделы игры',
     },
     locations: {
-      title: 'Локации',
-      subtitle: 'Зоны мира',
+      title: 'Магия',
+      subtitle: 'Как устроена мана',
     },
     mechanics: {
       title: 'Механики',
@@ -41,8 +41,8 @@ export default {
       subtitle: 'Кого встретить в мире',
     },
     bosses: {
-      title: 'Боссы',
-      subtitle: 'Все схватки по порядку',
+      title: 'Враги',
+      subtitle: 'Машины и мутанты',
     },
   },
   stats: {
@@ -52,7 +52,7 @@ export default {
   },
   wiki: {
     title: 'Вики',
-    subtitle: 'Предметы, броня и боссы игры с описаниями и оценками игроков',
+    subtitle: 'Предметы, броня, враги и персонажи игры с описаниями и оценками игроков',
     loading: 'Загрузка…',
     empty: 'Ничего не найдено',
     loadError: 'Не удалось загрузить предметы',
@@ -63,7 +63,9 @@ export default {
     all: 'Все',
     weapon: 'Оружие',
     armor: 'Броня',
-    boss: 'Боссы',
+    utility: 'Утилиты',
+    enemy: 'Враги',
+    character: 'Персонажи',
   },
   search: {
     label: 'Поиск',

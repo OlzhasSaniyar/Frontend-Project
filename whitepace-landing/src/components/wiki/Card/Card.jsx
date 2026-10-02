@@ -6,10 +6,14 @@ import { format } from '../../../utils/localize';
 import FavoriteButton from '../../ui/FavoriteButton/FavoriteButton';
 import './Card.css';
 
+const hideBrokenImage = (e) => {
+  e.currentTarget.style.visibility = 'hidden';
+};
+
 function Card({ title, description, imageUrl, price, rating, reviewsCount, badgeLabel, badgeColor, isLocked, isFavorite = false, onToggleFavorite, onDetails, t }) {
   return (
     <article className="card">
-      <img className="card__img" src={imageUrl} alt={title} />
+      <img className="card__img" src={imageUrl} alt={title} onError={hideBrokenImage} />
       <div className="card__body">
         <div className="card__top">
           <h3>{title}</h3>
