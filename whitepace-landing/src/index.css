@@ -1,9 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&display=swap');
 
 :root {
-  --bg: #7aa3e3;
+  --bg: #577eb1;
 
-  --surface-dark: #396fadcc;
+  --surface-dark: #f33232be;
   --section-header-bg: var(--accent);
   --section-header-text: #0b0b10;
   --section-header-subtext: #3b2508;
