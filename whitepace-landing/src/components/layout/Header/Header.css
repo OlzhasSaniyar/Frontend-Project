@@ -23,3 +23,23 @@
   gap: 16px;
   margin-left: auto;
 }
+
+.header__favorites {
+  font-weight: 800;
+  color: var(--accent);
+  padding: 4px 10px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.header__burger {
+  font: inherit;
+  font-size: 1.4rem;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  color: var(--text-on-dark);
+  border: 2px solid var(--text-on-dark);
+  border-radius: var(--radius);
+  cursor: pointer;
+}

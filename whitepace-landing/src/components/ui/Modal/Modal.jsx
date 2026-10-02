@@ -1,7 +1,17 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import './Modal.css';
 
 function Modal({ isOpen, title, onClose, children }) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
   return (
     <div className="modal__overlay" onClick={onClose}>

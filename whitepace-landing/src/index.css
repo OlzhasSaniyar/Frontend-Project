@@ -2,6 +2,8 @@
 
 :root {
   --bg: #577eb1;
+  --banner-offset: 600px;
+
 
   --surface-dark: #f33232be;
   --section-header-bg: var(--accent);
@@ -16,10 +18,11 @@
 
   --text: #0b0b10;
   --text-on-dark: #f6f4ee;
+  --text-on-accent: #0b0b10;
   --text-dim-on-dark: #cdd5e3;
   --muted: #3d4658;
 
-  --accent: #f0902a;
+  --accent: #ddaf5b;
   --accent-hover: #ffa84d;
   --blue: #1b44a6;
   --green: #12695c;
@@ -40,6 +43,25 @@
 }
 
 body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.app {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: var(--text);
+}
+
+.app::before {
+  content: '';
+  position: absolute;
+  top: var(--banner-offset);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
   background:
     var(--bg)
     repeating-linear-gradient(
@@ -47,10 +69,30 @@ body {
       rgba(255, 255, 255, 0.12) 0 56px,
       transparent 56px 112px
     );
-  background-attachment: fixed;
-  color: var(--text);
-  font-family: var(--font-body);
-  line-height: 1.6;
+}
+
+
+main {
+  padding-top: calc(var(--banner-offset) + 70px);
+}
+
+.app--dark {
+  --bg: #121a2b;
+  --surface-dark: #0a0f1ccc;
+  --paper: #1c2538;
+  --paper-2: #2a3550;
+  --card-bg: #243049;
+  --border: #000000;
+  --text: #eef1f7;
+  --muted: #a9b4cb;
+  --blue: #86aaff;
+  --green: #7ddc8a;
+  --red: #ff6670;
+
+  --accent: #4fd1c5;
+  --accent-hover: #7ee8de;
+  --section-header-bg: var(--accent);
+  --section-header-subtext: #063a35;
 }
 
 h1,

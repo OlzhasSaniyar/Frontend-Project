@@ -1,0 +1,17 @@
+.details__calc {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.details__total {
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.details__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

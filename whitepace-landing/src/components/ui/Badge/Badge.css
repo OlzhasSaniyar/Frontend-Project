@@ -22,5 +22,5 @@
 
 .badge--yellow {
   background: var(--yellow);
-  color: var(--text);
+  color: var(--text-on-accent);
 }

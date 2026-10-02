@@ -1,0 +1,34 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.pagination__pages {
+  display: flex;
+  gap: 6px;
+}
+
+.pagination__page {
+  font: inherit;
+  font-weight: 700;
+  width: 38px;
+  height: 38px;
+  background: var(--paper-2);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.pagination__page:hover {
+  background: var(--card-bg);
+}
+
+.pagination__page--active {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}

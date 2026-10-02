@@ -17,7 +17,7 @@
 
 .btn--primary {
   background: var(--accent);
-  color: var(--text);
+  color: var(--text-on-accent);
 }
 
 .btn--primary:hover:not(:disabled) {
@@ -41,7 +41,7 @@
 
 .btn--outline:hover:not(:disabled) {
   background: var(--accent);
-  color: var(--text);
+  color: var(--text-on-accent);
 }
 
 .btn:disabled {

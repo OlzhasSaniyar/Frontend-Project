@@ -19,7 +19,7 @@
 }
 
 .filter__btn:hover {
-  background: #fff;
+  background: var(--card-bg);
 }
 
 .filter__btn--active {

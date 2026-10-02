@@ -1,5 +1,24 @@
+.wiki-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
 .wiki-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 18px;
+}
+
+.wiki-status {
+  padding: 40px 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.wiki-status--error {
+  color: var(--red);
 }

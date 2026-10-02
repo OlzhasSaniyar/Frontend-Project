@@ -7,7 +7,6 @@
   background: var(--surface-dark);
   color: var(--text-on-dark);
   border: 2px solid var(--border);
-  border-left: 12px solid var(--accent);
   box-shadow: var(--shadow);
 }
 
@@ -23,4 +22,14 @@
   color: var(--text-dim-on-dark);
   font-size: 1.1rem;
   max-width: 56ch;
+}
+
+.hero .hero__timer {
+  font-size: 1rem;
+  color: var(--text-on-dark);
+}
+
+.hero__timer strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }

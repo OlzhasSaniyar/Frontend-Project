@@ -1,0 +1,23 @@
+.sort {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sort__label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sort__select {
+  font: inherit;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}

@@ -1,0 +1,10 @@
+.banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 600px;
+  background-size: cover;
+  background-position: center -700px;
+  z-index: -2;
+}

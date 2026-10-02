@@ -1,15 +1,36 @@
+import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import './UserProfile.css';
 
 function UserProfile({ user }) {
   const { name, avatarUrl, role, email } = user;
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleOutsideClick = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) setIsOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [isOpen]);
+
   return (
-    <div className="user" title={email}>
-      <img className="user__avatar" src={avatarUrl} alt={name} width="36" height="36" />
-      <div className="user__info">
-        <span className="user__name">{name}</span>
-        <span className="user__role">{role}</span>
-      </div>
+    <div className="user" ref={containerRef}>
+      <button className="user__trigger" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+        <img className="user__avatar" src={avatarUrl} alt={name} width="36" height="36" />
+        <span className="user__info">
+          <span className="user__name">{name}</span>
+          <span className="user__role">{role}</span>
+        </span>
+      </button>
+      {isOpen && (
+        <div className="user__menu">
+          <span className="user__menu-label">Почта</span>
+          <strong>{email}</strong>
+        </div>
+      )}
     </div>
   );
 }

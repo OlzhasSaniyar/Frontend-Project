@@ -1,6 +1,13 @@
-import logoSrc from '../assets/logo.svg';
+import logoSrc from '../assets/logo.png';
+import logoDarkSrc  from '../assets/logo_dark.png';
 
-export const logo = { src: logoSrc, altText: 'ELIZA;BETH', width: 32, height: 32 };
+import bannerSrc from '../assets/banner.png';
+
+export const logo = { src: logoSrc, width: 89, height: 50 };
+
+export const logoDark  = { src: logoDarkSrc , width: 89, height: 50 };
+
+export const banner = { src: bannerSrc };
 
 export const navItems = [
   { id: 1, label: 'Девлог', link: '#devlog' },
@@ -9,9 +16,9 @@ export const navItems = [
 ];
 
 export const socialLinks = [
-  { id: 1, platform: 'Discord', url: 'https://discord.com', icon: '💬' },
-  { id: 2, platform: 'Steam', url: 'https://store.steampowered.com', icon: '🎮' },
-  { id: 3, platform: 'GitHub', url: 'https://github.com', icon: '🐙' },
+  { id: 1, platform: 'Discord', url: 'https://discord.com/invite/d9yuDXqF4r', icon: '' },
+  { id: 2, platform: 'Steam', url: 'https://store.steampowered.com/app/4401610/ELIZABETH/', icon: '' },
+  { id: 3, platform: 'GitHub', url: 'https://github.com/NotRindik/Elizhabet', icon: '' },
 ];
 
 export const currentUser = {
@@ -29,3 +36,5 @@ export const stats = [
 ];
 
 export const latestPost = { id: 1, title: 'Девлог #23: новая система оружия' };
+
+export const nextDevlogDate = '2026-10-31T18:00:00';

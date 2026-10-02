@@ -1,0 +1,21 @@
+.favorite {
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  width: 38px;
+  height: 38px;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.favorite:hover {
+  color: var(--red);
+}
+
+.favorite--active {
+  color: var(--red);
+  background: var(--paper-2);
+}

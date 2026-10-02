@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Logo from '../../ui/Logo/Logo';
 import Button from '../../ui/Button/Button';
@@ -5,15 +6,41 @@ import Navigation from '../Navigation/Navigation';
 import UserProfile from '../UserProfile/UserProfile';
 import './Header.css';
 
-function Header({ logo, navItems, user, buttonText }) {
+const MOBILE_BREAKPOINT = 768;
+
+function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMode, onToggleTheme, favoritesCount }) {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile) setIsMenuOpen(false);
+  }, [isMobile]);
+
   return (
     <header className="header">
       <div className="header__inner">
         <Logo src={logo.src} altText={logo.altText} width={logo.width} height={logo.height} />
-        <Navigation navItems={navItems} />
+        {(!isMobile || isMenuOpen) && <Navigation navItems={navItems} isMobile={isMobile} />}
         <div className="header__actions">
+          <span className="header__favorites" title="Избранное">
+            ♥ {favoritesCount}
+          </span>
+          <Button text={isDarkMode ? '☀ Светлая' : '🌙 Тёмная'} variant="secondary" onClick={onToggleTheme} />
           <UserProfile user={user} />
           <Button text={buttonText} variant="outline" onClick={() => {}} />
+          <Button text={registerButtonText} onClick={() => {}} />
+          {isMobile && (
+            <button className="header__burger" aria-expanded={isMenuOpen} aria-label="Меню" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              {isMenuOpen ? '✕' : '☰'}
+            </button>
+          )}
         </div>
       </div>
     </header>
@@ -30,6 +57,10 @@ Header.propTypes = {
   navItems: PropTypes.array.isRequired,
   user: PropTypes.object.isRequired,
   buttonText: PropTypes.string.isRequired,
+  registerButtonText: PropTypes.string.isRequired,
+  isDarkMode: PropTypes.bool.isRequired,
+  onToggleTheme: PropTypes.func.isRequired,
+  favoritesCount: PropTypes.number.isRequired,
 };
 
 export default Header;
