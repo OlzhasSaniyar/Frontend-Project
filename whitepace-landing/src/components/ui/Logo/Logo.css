@@ -3,11 +3,3 @@
   align-items: center;
   gap: 10px;
 }
-
-.logo__name {
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: 1.15rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}

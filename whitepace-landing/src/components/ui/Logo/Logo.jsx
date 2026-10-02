@@ -5,7 +5,6 @@ function Logo({ src, altText, width = 32, height = 32 }) {
   return (
     <span className="logo">
       <img src={src} alt={altText} width={width} height={height} />
-      <span className="logo__name">{altText}</span>
     </span>
   );
 }

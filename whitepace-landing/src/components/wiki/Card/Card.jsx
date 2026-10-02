@@ -2,10 +2,11 @@ import PropTypes from 'prop-types';
 import Badge from '../../ui/Badge/Badge';
 import RatingStars from '../../ui/RatingStars/RatingStars';
 import Button from '../../ui/Button/Button';
+import { format } from '../../../utils/localize';
 import FavoriteButton from '../../ui/FavoriteButton/FavoriteButton';
 import './Card.css';
 
-function Card({ title, description, imageUrl, price, rating, reviewsCount, badgeLabel, badgeColor, isLocked, isFavorite = false, onToggleFavorite, onDetails }) {
+function Card({ title, description, imageUrl, price, rating, reviewsCount, badgeLabel, badgeColor, isLocked, isFavorite = false, onToggleFavorite, onDetails, t }) {
   return (
     <article className="card">
       <img className="card__img" src={imageUrl} alt={title} />
@@ -15,13 +16,13 @@ function Card({ title, description, imageUrl, price, rating, reviewsCount, badge
           <Badge label={badgeLabel} colorScheme={badgeColor} />
         </div>
         <p className="card__desc">{description}</p>
-        <RatingStars score={rating} reviewsCount={reviewsCount} />
+        <RatingStars score={rating} reviewsCount={reviewsCount} t={t.rating} />
         <div className="card__bottom">
-          <span className="card__price">{price !== null ? `${price} монет` : 'Не продаётся'}</span>
+          <span className="card__price">{price !== null ? format(t.card.price, { price }) : t.card.notForSale}</span>
           <div className="card__actions">
-            <FavoriteButton isFavorite={isFavorite} onToggle={onToggleFavorite} />
+            <FavoriteButton isFavorite={isFavorite} onToggle={onToggleFavorite} t={t.favorite} />
             <Button
-              text={isLocked ? 'Недоступно' : 'Подробнее'}
+              text={isLocked ? t.card.unavailable : t.card.details}
               variant="secondary"
               isDisabled={isLocked}
               onClick={onDetails}
@@ -46,6 +47,7 @@ Card.propTypes = {
   isFavorite: PropTypes.bool,
   onToggleFavorite: PropTypes.func,
   onDetails: PropTypes.func,
+  t: PropTypes.object.isRequired,
 };
 
 export default Card;

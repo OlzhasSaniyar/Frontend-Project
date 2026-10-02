@@ -4,7 +4,7 @@ import Button from '../../ui/Button/Button';
 import { getTimeLeft, formatCountdown } from '../../../utils/formatCountdown';
 import './HeroSection.css';
 
-function HeroSection({ heading, subheading, buttonText, deadline }) {
+function HeroSection({ heading, subheading, buttonText, deadline, timerPrefix, timerDone, daysLabel }) {
   const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(deadline));
 
   useEffect(() => {
@@ -19,10 +19,10 @@ function HeroSection({ heading, subheading, buttonText, deadline }) {
       <p className="hero__timer">
         {timeLeft > 0 ? (
           <>
-            До следующего девлога: <strong>{formatCountdown(timeLeft)}</strong>
+            {timerPrefix} <strong>{formatCountdown(timeLeft, daysLabel)}</strong>
           </>
         ) : (
-          'Новый девлог уже вышел!'
+          timerDone
         )}
       </p>
       <Button text={buttonText} onClick={() => {}} />
@@ -35,6 +35,9 @@ HeroSection.propTypes = {
   subheading: PropTypes.string.isRequired,
   buttonText: PropTypes.string.isRequired,
   deadline: PropTypes.string.isRequired,
+  timerPrefix: PropTypes.string.isRequired,
+  timerDone: PropTypes.string.isRequired,
+  daysLabel: PropTypes.string.isRequired,
 };
 
 export default HeroSection;

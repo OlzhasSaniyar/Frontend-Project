@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import './Modal.css';
 
-function Modal({ isOpen, title, onClose, children }) {
+function Modal({ isOpen, title, onClose, children, t }) {
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e) => {
@@ -18,7 +18,7 @@ function Modal({ isOpen, title, onClose, children }) {
       <div className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="modal__head">
           <h3>{title}</h3>
-          <button className="modal__close" onClick={onClose} aria-label="Закрыть">×</button>
+          <button className="modal__close" onClick={onClose} aria-label={t.close}>×</button>
         </div>
         <div className="modal__body">{children}</div>
       </div>
@@ -31,6 +31,7 @@ Modal.propTypes = {
   title: PropTypes.string.isRequired,
   onClose: PropTypes.func.isRequired,
   children: PropTypes.node,
+  t: PropTypes.shape({ close: PropTypes.string.isRequired }).isRequired,
 };
 
 export default Modal;

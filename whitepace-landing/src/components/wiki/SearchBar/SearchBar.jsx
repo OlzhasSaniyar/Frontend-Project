@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import './SearchBar.css';
 
-function SearchBar({ value, onChange, placeholder = 'Поиск по названию…' }) {
+function SearchBar({ value, onChange, label, placeholder }) {
   return (
     <label className="search">
-      <span className="search__label">Поиск</span>
+      <span className="search__label">{label}</span>
       <input
         className="search__input"
         type="search"
@@ -19,7 +19,8 @@ function SearchBar({ value, onChange, placeholder = 'Поиск по назва�
 SearchBar.propTypes = {
   value: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
-  placeholder: PropTypes.string,
+  label: PropTypes.string.isRequired,
+  placeholder: PropTypes.string.isRequired,
 };
 
 export default SearchBar;

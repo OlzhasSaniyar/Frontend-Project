@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import './UserProfile.css';
 
-function UserProfile({ user }) {
+function UserProfile({ user, t }) {
   const { name, avatarUrl, role, email } = user;
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
@@ -27,7 +27,7 @@ function UserProfile({ user }) {
       </button>
       {isOpen && (
         <div className="user__menu">
-          <span className="user__menu-label">Почта</span>
+          <span className="user__menu-label">{t.email}</span>
           <strong>{email}</strong>
         </div>
       )}
@@ -42,6 +42,7 @@ UserProfile.propTypes = {
     role: PropTypes.string.isRequired,
     email: PropTypes.string.isRequired,
   }).isRequired,
+  t: PropTypes.shape({ email: PropTypes.string.isRequired }).isRequired,
 };
 
 export default UserProfile;

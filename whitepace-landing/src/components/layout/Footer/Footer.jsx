@@ -11,7 +11,8 @@ function Footer({ logo, copyrightText, socialLinks }) {
           {socialLinks.map((s) => (
             <li key={s.id}>
               <a href={s.url} target="_blank" rel="noreferrer">
-                <span aria-hidden="true">{s.icon}</span> {s.platform}
+                <img className="footer__icon" src={s.icon} alt="" width="20" height="20" />
+                {s.platform}
               </a>
             </li>
           ))}

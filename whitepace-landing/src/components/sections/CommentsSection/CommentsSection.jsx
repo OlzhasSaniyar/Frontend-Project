@@ -3,25 +3,29 @@ import PropTypes from 'prop-types';
 import Panel from '../../ui/Panel/Panel';
 import Comment from '../../blog/Comment/Comment';
 import CommentForm from '../../blog/CommentForm/CommentForm';
+import { formatDate } from '../../../utils/localize';
 import './CommentsSection.css';
 
-function CommentsSection({ postTitle, comments, user }) {
-  const [commentList, setCommentList] = useState(comments);
+function CommentsSection({ postTitle, comments, user, locale, t }) {
+  const [addedComments, setAddedComments] = useState([]);
 
   const handleAddComment = (text) => {
-    const date = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.', '');
-    const newComment = { id: Date.now(), authorName: user.name, authorRole: user.role, avatar: user.avatarUrl, text, date };
-    setCommentList([...commentList, newComment]);
+    const newComment = { id: Date.now(), isOwn: true, avatar: user.avatarUrl, text, date: new Date().toISOString() };
+    setAddedComments([...addedComments, newComment]);
   };
 
+  const allComments = [...comments, ...addedComments].map((c) =>
+    c.isOwn ? { ...c, authorName: user.name, authorRole: user.role } : c
+  );
+
   return (
-    <Panel id="forum" title="Комментарии" subtitle={postTitle} span={4}>
+    <Panel id="forum" title={t.title} subtitle={postTitle} span={4}>
       <div className="comments-list">
-        {commentList.map((c) => (
-          <Comment key={c.id} authorName={c.authorName} authorRole={c.authorRole} avatar={c.avatar} text={c.text} date={c.date} />
+        {allComments.map((c) => (
+          <Comment key={c.id} authorName={c.authorName} authorRole={c.authorRole} avatar={c.avatar} text={c.text} date={formatDate(c.date, locale)} />
         ))}
       </div>
-      <CommentForm onSubmit={handleAddComment} />
+      <CommentForm onSubmit={handleAddComment} t={t} />
     </Panel>
   );
 }
@@ -34,6 +38,8 @@ CommentsSection.propTypes = {
     role: PropTypes.string.isRequired,
     avatarUrl: PropTypes.string.isRequired,
   }).isRequired,
+  locale: PropTypes.string.isRequired,
+  t: PropTypes.object.isRequired,
 };
 
 export default CommentsSection;

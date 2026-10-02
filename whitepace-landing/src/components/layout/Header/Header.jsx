@@ -4,11 +4,12 @@ import Logo from '../../ui/Logo/Logo';
 import Button from '../../ui/Button/Button';
 import Navigation from '../Navigation/Navigation';
 import UserProfile from '../UserProfile/UserProfile';
+import LanguageSwitcher from '../../ui/LanguageSwitcher/LanguageSwitcher';
 import './Header.css';
 
 const MOBILE_BREAKPOINT = 768;
 
-function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMode, onToggleTheme, favoritesCount }) {
+function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMode, onToggleTheme, favoritesCount, languages, language, onLanguageChange, t }) {
   const [isMobile, setIsMobile] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -29,15 +30,16 @@ function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMo
         <Logo src={logo.src} altText={logo.altText} width={logo.width} height={logo.height} />
         {(!isMobile || isMenuOpen) && <Navigation navItems={navItems} isMobile={isMobile} />}
         <div className="header__actions">
-          <span className="header__favorites" title="Избранное">
+          <span className="header__favorites" title={t.header.favorites}>
             ♥ {favoritesCount}
           </span>
-          <Button text={isDarkMode ? '☀ Светлая' : '🌙 Тёмная'} variant="secondary" onClick={onToggleTheme} />
-          <UserProfile user={user} />
+          <Button text={isDarkMode ? t.header.themeLight : t.header.themeDark} variant="secondary" onClick={onToggleTheme} />
+          <LanguageSwitcher languages={languages} value={language} onChange={onLanguageChange} label={t.header.language} />
+          <UserProfile user={user} t={t.user} />
           <Button text={buttonText} variant="outline" onClick={() => {}} />
           <Button text={registerButtonText} onClick={() => {}} />
           {isMobile && (
-            <button className="header__burger" aria-expanded={isMenuOpen} aria-label="Меню" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <button className="header__burger" aria-expanded={isMenuOpen} aria-label={t.header.menu} onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? '✕' : '☰'}
             </button>
           )}
@@ -61,6 +63,10 @@ Header.propTypes = {
   isDarkMode: PropTypes.bool.isRequired,
   onToggleTheme: PropTypes.func.isRequired,
   favoritesCount: PropTypes.number.isRequired,
+  languages: PropTypes.array.isRequired,
+  language: PropTypes.string.isRequired,
+  onLanguageChange: PropTypes.func.isRequired,
+  t: PropTypes.object.isRequired,
 };
 
 export default Header;

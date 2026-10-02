@@ -22,6 +22,16 @@
   gap: 20px;
 }
 
+.footer__social a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__icon {
+  object-fit: contain;
+}
+
 .footer__social a:hover {
   color: var(--accent);
 }

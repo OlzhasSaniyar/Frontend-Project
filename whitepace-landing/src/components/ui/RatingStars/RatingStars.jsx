@@ -1,10 +1,11 @@
 import PropTypes from 'prop-types';
+import { format } from '../../../utils/localize';
 import './RatingStars.css';
 
-function RatingStars({ score, reviewsCount }) {
+function RatingStars({ score, reviewsCount, t }) {
   const filled = Math.round(score);
   return (
-    <div className="rating" aria-label={`Рейтинг ${score} из 5`}>
+    <div className="rating" aria-label={format(t.label, { score })}>
       <span className="rating__stars">
         {[1, 2, 3, 4, 5].map((n) => (
           <span key={n} className={n <= filled ? 'rating__star rating__star--on' : 'rating__star'}>★</span>
@@ -18,6 +19,7 @@ function RatingStars({ score, reviewsCount }) {
 RatingStars.propTypes = {
   score: PropTypes.number.isRequired,
   reviewsCount: PropTypes.number.isRequired,
+  t: PropTypes.shape({ label: PropTypes.string.isRequired }).isRequired,
 };
 
 export default RatingStars;

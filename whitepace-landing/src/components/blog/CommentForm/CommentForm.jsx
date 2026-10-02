@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Button from '../../ui/Button/Button';
 import './CommentForm.css';
 
-function CommentForm({ onSubmit, maxLength = 200 }) {
+function CommentForm({ onSubmit, maxLength = 200, t }) {
   const [text, setText] = useState('');
 
   const handleSubmit = (e) => {
@@ -20,14 +20,14 @@ function CommentForm({ onSubmit, maxLength = 200 }) {
         value={text}
         maxLength={maxLength}
         rows={3}
-        placeholder="Напишите комментарий…"
+        placeholder={t.placeholder}
         onChange={(e) => setText(e.target.value)}
       />
       <div className="comment-form__bottom">
         <span className="comment-form__counter">
           {text.length} / {maxLength}
         </span>
-        <Button text="Отправить" isDisabled={!text.trim()} />
+        <Button text={t.send} isDisabled={!text.trim()} />
       </div>
     </form>
   );
@@ -36,6 +36,7 @@ function CommentForm({ onSubmit, maxLength = 200 }) {
 CommentForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
   maxLength: PropTypes.number,
+  t: PropTypes.object.isRequired,
 };
 
 export default CommentForm;

@@ -9,23 +9,24 @@ import SortDropdown from '../../wiki/SortDropdown/SortDropdown';
 import Pagination from '../../wiki/Pagination/Pagination';
 import ItemDetails from '../../wiki/ItemDetails/ItemDetails';
 import { fetchItems } from '../../../api/fakeApi';
-import { sortOptions } from '../../../data/items';
+import { sortValues } from '../../../data/items';
 import { sortItems } from '../../../utils/sortItems';
+import { format } from '../../../utils/localize';
 import './WikiSection.css';
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DELAY_MS = 500;
 
-function WikiSection({ categories, favoriteIds, onToggleFavorite }) {
+function WikiSection({ categories, favoriteIds, onToggleFavorite, language, locale, t }) {
   const [activeCategory, setActiveCategory] = useState(categories[0]);
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('default');
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedItemId, setSelectedItemId] = useState(null);
   const [loadedItems, setLoadedItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [hasError, setHasError] = useState(false);
   const previousPage = useRef(currentPage);
 
   useEffect(() => {
@@ -39,23 +40,23 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite }) {
   useEffect(() => {
     const controller = new AbortController();
     setIsLoading(true);
-    setError('');
-    fetchItems({ category: activeCategory, query: searchQuery }, controller.signal)
+    setHasError(false);
+    fetchItems({ category: activeCategory, query: searchQuery, language }, controller.signal)
       .then((result) => {
         setLoadedItems(result);
         setIsLoading(false);
       })
       .catch((err) => {
         if (err.name === 'AbortError') return;
-        setError('Не удалось загрузить предметы');
+        setHasError(true);
         setIsLoading(false);
       });
     return () => controller.abort();
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, language]);
 
   useEffect(() => {
-    document.title = activeCategory === categories[0] ? 'Вики — ELIZA;BETH' : `Вики: ${activeCategory} — ELIZA;BETH`;
-  }, [activeCategory, categories]);
+    document.title = activeCategory === categories[0] ? t.wiki.pageTitle : format(t.wiki.pageTitleCategory, { category: t.categories[activeCategory] });
+  }, [activeCategory, categories, t]);
 
   useEffect(() => {
     if (previousPage.current === currentPage) return;
@@ -73,24 +74,26 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite }) {
     setCurrentPage(1);
   };
 
-  const sortedItems = sortItems(loadedItems, sortBy);
+  const sortedItems = sortItems(loadedItems, sortBy, locale);
   const totalPages = Math.max(1, Math.ceil(sortedItems.length / ITEMS_PER_PAGE));
   const pageStart = (currentPage - 1) * ITEMS_PER_PAGE;
   const pageItems = sortedItems.slice(pageStart, pageStart + ITEMS_PER_PAGE);
 
-  const closeModal = () => setSelectedItem(null);
+  const sortOptions = sortValues.map((value) => ({ value, label: t.sort.options[value] }));
+  const selectedItem = loadedItems.find((i) => i.id === selectedItemId) ?? null;
+  const closeModal = () => setSelectedItemId(null);
 
   return (
-    <Panel id="wiki" title="Вики" subtitle="Предметы, броня и боссы игры с описаниями и оценками игроков" span={12}>
-      <CategoryFilter categories={categories} activeCategory={activeCategory} onSelect={handleCategorySelect} />
+    <Panel id="wiki" title={t.wiki.title} subtitle={t.wiki.subtitle} span={12}>
+      <CategoryFilter categories={categories} activeCategory={activeCategory} onSelect={handleCategorySelect} labels={t.categories} />
       <div className="wiki-toolbar">
-        <SearchBar value={searchInput} onChange={setSearchInput} />
-        <SortDropdown value={sortBy} options={sortOptions} onChange={handleSortChange} />
+        <SearchBar value={searchInput} onChange={setSearchInput} label={t.search.label} placeholder={t.search.placeholder} />
+        <SortDropdown value={sortBy} options={sortOptions} onChange={handleSortChange} label={t.sort.label} />
       </div>
-      {isLoading && <p className="wiki-status">Загрузка…</p>}
-      {!isLoading && error && <p className="wiki-status wiki-status--error">{error}</p>}
-      {!isLoading && !error && pageItems.length === 0 && <p className="wiki-status">Ничего не найдено</p>}
-      {!isLoading && !error && pageItems.length > 0 && (
+      {isLoading && <p className="wiki-status">{t.wiki.loading}</p>}
+      {!isLoading && hasError && <p className="wiki-status wiki-status--error">{t.wiki.loadError}</p>}
+      {!isLoading && !hasError && pageItems.length === 0 && <p className="wiki-status">{t.wiki.empty}</p>}
+      {!isLoading && !hasError && pageItems.length > 0 && (
         <div className="wiki-grid">
           {pageItems.map((i) => (
             <Card
@@ -106,19 +109,21 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite }) {
               isLocked={i.isLocked}
               isFavorite={favoriteIds.includes(i.id)}
               onToggleFavorite={() => onToggleFavorite(i)}
-              onDetails={() => setSelectedItem(i)}
+              onDetails={() => setSelectedItemId(i.id)}
+              t={t}
             />
           ))}
         </div>
       )}
-      {!isLoading && !error && <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />}
-      <Modal isOpen={selectedItem !== null} title={selectedItem ? selectedItem.title : ''} onClose={closeModal}>
+      {!isLoading && !hasError && <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} t={t.pagination} />}
+      <Modal isOpen={selectedItem !== null} title={selectedItem ? selectedItem.title : ''} onClose={closeModal} t={t.modal}>
         {selectedItem && (
           <ItemDetails
             item={selectedItem}
             isFavorite={favoriteIds.includes(selectedItem.id)}
             onToggleFavorite={() => onToggleFavorite(selectedItem)}
             onClose={closeModal}
+            t={t}
           />
         )}
       </Modal>
@@ -130,6 +135,9 @@ WikiSection.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.string).isRequired,
   favoriteIds: PropTypes.arrayOf(PropTypes.number).isRequired,
   onToggleFavorite: PropTypes.func.isRequired,
+  language: PropTypes.string.isRequired,
+  locale: PropTypes.string.isRequired,
+  t: PropTypes.object.isRequired,
 };
 
 export default WikiSection;

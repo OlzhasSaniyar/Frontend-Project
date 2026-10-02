@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import './SortDropdown.css';
 
-function SortDropdown({ value, options, onChange }) {
+function SortDropdown({ value, options, onChange, label }) {
   return (
     <label className="sort">
-      <span className="sort__label">Сортировка</span>
+      <span className="sort__label">{label}</span>
       <select className="sort__select" value={value} onChange={(e) => onChange(e.target.value)}>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -25,6 +25,7 @@ SortDropdown.propTypes = {
     })
   ).isRequired,
   onChange: PropTypes.func.isRequired,
+  label: PropTypes.string.isRequired,
 };
 
 export default SortDropdown;

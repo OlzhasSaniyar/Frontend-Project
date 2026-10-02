@@ -2,13 +2,13 @@ import PropTypes from 'prop-types';
 import Button from '../../ui/Button/Button';
 import './Pagination.css';
 
-function Pagination({ currentPage, totalPages, onPageChange }) {
+function Pagination({ currentPage, totalPages, onPageChange, t }) {
   if (totalPages <= 1) return null;
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <nav className="pagination" aria-label="Страницы каталога">
-      <Button text="← Назад" variant="secondary" isDisabled={currentPage === 1} onClick={() => onPageChange(currentPage - 1)} />
+    <nav className="pagination" aria-label={t.label}>
+      <Button text={t.prev} variant="secondary" isDisabled={currentPage === 1} onClick={() => onPageChange(currentPage - 1)} />
       <ul className="pagination__pages">
         {pages.map((p) => (
           <li key={p}>
@@ -22,7 +22,7 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
           </li>
         ))}
       </ul>
-      <Button text="Вперёд →" variant="secondary" isDisabled={currentPage === totalPages} onClick={() => onPageChange(currentPage + 1)} />
+      <Button text={t.next} variant="secondary" isDisabled={currentPage === totalPages} onClick={() => onPageChange(currentPage + 1)} />
     </nav>
   );
 }
@@ -31,6 +31,7 @@ Pagination.propTypes = {
   currentPage: PropTypes.number.isRequired,
   totalPages: PropTypes.number.isRequired,
   onPageChange: PropTypes.func.isRequired,
+  t: PropTypes.object.isRequired,
 };
 
 export default Pagination;
