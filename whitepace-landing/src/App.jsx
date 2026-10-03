@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import Header from './components/layout/Header/Header';
 import Footer from './components/layout/Footer/Footer';
 import Container from './components/ui/Container/Container';
+import Modal from './components/ui/Modal/Modal';
+import AuthForm from './components/auth/AuthForm/AuthForm';
 import Panel from './components/ui/Panel/Panel';
 import LinkGrid from './components/ui/LinkGrid/LinkGrid';
 import ParallaxBanner from './components/ui/ParallaxBanner/ParallaxBanner';
@@ -12,13 +14,14 @@ import HeroSection from './components/sections/HeroSection/HeroSection';
 import StatsSection from './components/sections/StatsSection/StatsSection';
 import WikiSection from './components/sections/WikiSection/WikiSection';
 import CommentsSection from './components/sections/CommentsSection/CommentsSection';
-import { navItems, socialLinks, currentUser, stats, logo, logoDark, nextDevlogDate, banner } from './data/site';
+import { navItems, socialLinks, stats, logo, logoDark, nextDevlogDate, banner } from './data/site';
 import { categories } from './data/items';
 import { comments } from './data/comments';
 import { guides, locations, mechanics, npcs, bosses } from './data/portals';
 import { languages, uiTexts, contentTexts, DEFAULT_LANGUAGE } from './localization';
 import { format, withLabels, withTexts } from './utils/localize';
 import { readJson } from './utils/storage';
+import { makeAvatar } from './utils/avatar';
 
 const TOAST_DURATION_MS = 3000;
 
@@ -31,6 +34,8 @@ function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState([]);
   const [toast, setToast] = useState('');
+  const [user, setUser] = useState(() => readJson('user', null));
+  const [authMode, setAuthMode] = useState(null);
   const [isHydrated, setIsHydrated] = useState(false);
   const [language, setLanguage] = useState(getInitialLanguage);
 
@@ -53,6 +58,11 @@ function App() {
     media.addEventListener('change', handleChange);
     return () => media.removeEventListener('change', handleChange);
   }, []);
+
+  useEffect(() => {
+    if (user) localStorage.setItem('user', JSON.stringify(user));
+    else localStorage.removeItem('user');
+  }, [user]);
 
   useEffect(() => {
     if (!toast) return;
@@ -85,8 +95,20 @@ function App() {
     setToast(format(isFavorite ? ui.toast.removed : ui.toast.added, { title: item.title }));
   };
 
+  const handleAuthSubmit = ({ name, email }) => {
+    const displayName = name || email.split('@')[0];
+    setUser({ name: displayName, email, avatarUrl: makeAvatar(displayName) });
+    setAuthMode(null);
+    setToast(format(ui.toast.welcome, { name: displayName }));
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    setToast(ui.toast.loggedOut);
+  };
+
   const currentLogo = isDarkMode ? logoDark : logo;
-  const localizedUser = { ...currentUser, ...content.user };
+  const localizedUser = user ? { ...user, role: ui.auth.defaultRole } : null;
 
   return (
     <div className={isDarkMode ? 'app app--dark' : 'app'}>
@@ -104,6 +126,9 @@ function App() {
         languages={languages}
         language={language}
         onLanguageChange={handleLanguageChange}
+        onLoginClick={() => setAuthMode('login')}
+        onRegisterClick={() => setAuthMode('register')}
+        onLogout={handleLogout}
         t={ui}
       />
       <main>
@@ -134,6 +159,7 @@ function App() {
               comments={withTexts(comments, content.comments)}
               user={localizedUser}
               locale={locale}
+              onLoginClick={() => setAuthMode('login')}
               t={ui.comments}
             />
             <Panel title={ui.panels.characters.title} subtitle={ui.panels.characters.subtitle} span={5}>
@@ -154,6 +180,14 @@ function App() {
         </Container>
       </main>
       <Footer logo={currentLogo} copyrightText={ui.footer.copyright} socialLinks={socialLinks} />
+      <Modal
+        isOpen={authMode !== null}
+        title={authMode === 'register' ? ui.auth.registerTitle : ui.auth.loginTitle}
+        onClose={() => setAuthMode(null)}
+        t={ui.modal}
+      >
+        {authMode && <AuthForm key={authMode} mode={authMode} onSubmit={handleAuthSubmit} onSwitchMode={setAuthMode} t={ui.auth} />}
+      </Modal>
       <Toast message={toast} />
     </div>
   );

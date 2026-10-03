@@ -9,7 +9,7 @@ import './Header.css';
 
 const MOBILE_BREAKPOINT = 768;
 
-function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMode, onToggleTheme, favoritesCount, languages, language, onLanguageChange, t }) {
+function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMode, onToggleTheme, favoritesCount, languages, language, onLanguageChange, onLoginClick, onRegisterClick, onLogout, t }) {
   const [isMobile, setIsMobile] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -35,9 +35,17 @@ function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMo
           </span>
           <Button text={isDarkMode ? t.header.themeLight : t.header.themeDark} variant="secondary" onClick={onToggleTheme} />
           <LanguageSwitcher languages={languages} value={language} onChange={onLanguageChange} label={t.header.language} />
-          <UserProfile user={user} t={t.user} />
-          <Button text={buttonText} variant="outline" onClick={() => {}} />
-          <Button text={registerButtonText} onClick={() => {}} />
+          {user ? (
+            <>
+              <UserProfile user={user} t={t.user} />
+              <Button text={t.header.logout} variant="outline" onClick={onLogout} />
+            </>
+          ) : (
+            <>
+              <Button text={buttonText} variant="outline" onClick={onLoginClick} />
+              <Button text={registerButtonText} onClick={onRegisterClick} />
+            </>
+          )}
           {isMobile && (
             <button className="header__burger" aria-expanded={isMenuOpen} aria-label={t.header.menu} onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? '✕' : '☰'}
@@ -57,7 +65,7 @@ Header.propTypes = {
     height: PropTypes.number,
   }).isRequired,
   navItems: PropTypes.array.isRequired,
-  user: PropTypes.object.isRequired,
+  user: PropTypes.object,
   buttonText: PropTypes.string.isRequired,
   registerButtonText: PropTypes.string.isRequired,
   isDarkMode: PropTypes.bool.isRequired,
@@ -66,6 +74,9 @@ Header.propTypes = {
   languages: PropTypes.array.isRequired,
   language: PropTypes.string.isRequired,
   onLanguageChange: PropTypes.func.isRequired,
+  onLoginClick: PropTypes.func.isRequired,
+  onRegisterClick: PropTypes.func.isRequired,
+  onLogout: PropTypes.func.isRequired,
   t: PropTypes.object.isRequired,
 };
 

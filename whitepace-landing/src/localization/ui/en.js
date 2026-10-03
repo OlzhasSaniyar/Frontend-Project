@@ -1,10 +1,11 @@
 export default {
   header: {
     favorites: 'Favorites',
-    themeLight: '☀ Light',
-    themeDark: '🌙 Dark',
+    themeLight: 'Light',
+    themeDark: 'Dark',
     login: 'Log in',
     register: 'Sign up',
+    logout: 'Log out',
     menu: 'Menu',
     language: 'Language',
   },
@@ -77,19 +78,14 @@ export default {
       default: 'Default',
       'rating-desc': 'Rating: high to low',
       'rating-asc': 'Rating: low to high',
-      'price-asc': 'Price: low to high',
-      'price-desc': 'Price: high to low',
       'title-asc': 'Name: A → Z',
     },
   },
   card: {
-    price: '{price} coins',
-    notForSale: 'Not for sale',
     unavailable: 'Unavailable',
     details: 'Details',
   },
   details: {
-    total: 'Total: {price} coins',
     close: 'Close',
   },
   pagination: {
@@ -107,19 +103,36 @@ export default {
   rating: {
     label: 'Rating {score} out of 5',
   },
-  quantity: {
-    label: 'Quantity',
-    decrease: 'Decrease',
-    increase: 'Increase',
-  },
   comments: {
     title: 'Comments',
     placeholder: 'Write a comment…',
     send: 'Send',
+    loginRequired: 'Log in to leave a comment',
+    loginButton: 'Log in',
+  },
+  auth: {
+    loginTitle: 'Log in',
+    registerTitle: 'Register',
+    name: 'Name',
+    email: 'Email',
+    password: 'Password',
+    submitLogin: 'Log in',
+    submitRegister: 'Create account',
+    toRegister: 'No account? Register',
+    toLogin: 'Already have an account? Log in',
+    defaultRole: 'Player',
+    demoNote: 'Demo mode: nothing is sent to a server.',
+    errors: {
+      name: 'Enter a name (at least 2 characters)',
+      email: 'Enter a valid email',
+      password: 'Password must be at least 6 characters',
+    },
   },
   toast: {
     added: '"{title}" added to favorites',
     removed: '"{title}" removed from favorites',
+    welcome: 'Welcome, {name}!',
+    loggedOut: 'You have logged out',
   },
   footer: {
     copyright: '© 2026 ELIZA;BETH. All rights reserved',

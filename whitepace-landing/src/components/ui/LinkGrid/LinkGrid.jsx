@@ -7,7 +7,7 @@ function LinkGrid({ items, columns = 2 }) {
       {items.map((item) => (
         <li key={item.id}>
           <a href={item.link}>
-            <span className="link-grid__icon" aria-hidden="true">{item.icon}</span>
+            {item.icon && <span className="link-grid__icon" aria-hidden="true">{item.icon}</span>}
             {item.label}
           </a>
         </li>
@@ -22,7 +22,7 @@ LinkGrid.propTypes = {
       id: PropTypes.number.isRequired,
       label: PropTypes.string.isRequired,
       link: PropTypes.string.isRequired,
-      icon: PropTypes.string.isRequired,
+      icon: PropTypes.string,
     })
   ).isRequired,
   columns: PropTypes.number,

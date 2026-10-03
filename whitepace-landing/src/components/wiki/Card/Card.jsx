@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import Badge from '../../ui/Badge/Badge';
 import RatingStars from '../../ui/RatingStars/RatingStars';
 import Button from '../../ui/Button/Button';
-import { format } from '../../../utils/localize';
 import FavoriteButton from '../../ui/FavoriteButton/FavoriteButton';
 import './Card.css';
 
@@ -10,7 +9,7 @@ const hideBrokenImage = (e) => {
   e.currentTarget.style.visibility = 'hidden';
 };
 
-function Card({ title, description, imageUrl, price, rating, reviewsCount, badgeLabel, badgeColor, isLocked, isFavorite = false, onToggleFavorite, onDetails, t }) {
+function Card({ title, description, imageUrl, rating, reviewsCount, badgeLabel, badgeColor, isLocked, isFavorite = false, onToggleFavorite, onDetails, t }) {
   return (
     <article className="card">
       <img className="card__img" src={imageUrl} alt={title} onError={hideBrokenImage} />
@@ -22,7 +21,6 @@ function Card({ title, description, imageUrl, price, rating, reviewsCount, badge
         <p className="card__desc">{description}</p>
         <RatingStars score={rating} reviewsCount={reviewsCount} t={t.rating} />
         <div className="card__bottom">
-          <span className="card__price">{price !== null ? format(t.card.price, { price }) : t.card.notForSale}</span>
           <div className="card__actions">
             <FavoriteButton isFavorite={isFavorite} onToggle={onToggleFavorite} t={t.favorite} />
             <Button
@@ -42,7 +40,6 @@ Card.propTypes = {
   title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   imageUrl: PropTypes.string.isRequired,
-  price: PropTypes.number,
   rating: PropTypes.number.isRequired,
   reviewsCount: PropTypes.number.isRequired,
   badgeLabel: PropTypes.string.isRequired,

@@ -1,10 +1,11 @@
 export default {
   header: {
     favorites: 'Избранное',
-    themeLight: '☀ Светлая',
-    themeDark: '🌙 Тёмная',
+    themeLight: 'Светлая',
+    themeDark: 'Тёмная',
     login: 'Войти',
     register: 'Регистрация',
+    logout: 'Выйти',
     menu: 'Меню',
     language: 'Язык',
   },
@@ -77,19 +78,14 @@ export default {
       default: 'По умолчанию',
       'rating-desc': 'Рейтинг: сначала высокий',
       'rating-asc': 'Рейтинг: сначала низкий',
-      'price-asc': 'Цена: по возрастанию',
-      'price-desc': 'Цена: по убыванию',
       'title-asc': 'Название: А → Я',
     },
   },
   card: {
-    price: '{price} монет',
-    notForSale: 'Не продаётся',
     unavailable: 'Недоступно',
     details: 'Подробнее',
   },
   details: {
-    total: 'Итого: {price} монет',
     close: 'Закрыть',
   },
   pagination: {
@@ -107,19 +103,36 @@ export default {
   rating: {
     label: 'Рейтинг {score} из 5',
   },
-  quantity: {
-    label: 'Количество',
-    decrease: 'Уменьшить',
-    increase: 'Увеличить',
-  },
   comments: {
     title: 'Комментарии',
     placeholder: 'Напишите комментарий…',
     send: 'Отправить',
+    loginRequired: 'Войдите, чтобы оставить комментарий',
+    loginButton: 'Войти',
+  },
+  auth: {
+    loginTitle: 'Вход',
+    registerTitle: 'Регистрация',
+    name: 'Имя',
+    email: 'Почта',
+    password: 'Пароль',
+    submitLogin: 'Войти',
+    submitRegister: 'Создать аккаунт',
+    toRegister: 'Нет аккаунта? Зарегистрироваться',
+    toLogin: 'Уже есть аккаунт? Войти',
+    defaultRole: 'Игрок',
+    demoNote: 'Демо-режим: данные не отправляются на сервер.',
+    errors: {
+      name: 'Введите имя (минимум 2 символа)',
+      email: 'Введите корректную почту',
+      password: 'Пароль — минимум 6 символов',
+    },
   },
   toast: {
     added: '«{title}» добавлен в избранное',
     removed: '«{title}» убран из избранного',
+    welcome: 'Добро пожаловать, {name}!',
+    loggedOut: 'Вы вышли из аккаунта',
   },
   footer: {
     copyright: '© 2026 ELIZA;BETH. Все права защищены',

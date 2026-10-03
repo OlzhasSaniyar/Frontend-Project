@@ -1,10 +1,6 @@
 export default {
   aboutText: 'ELIZA;BETH is a 2D action platformer in the spirit of metroidvania with RPG elements. Wake up in the underground complex of a dying world and fight mutants and broken machines. Uncover the mystery of humanity\'s demise together with a surviving girl.',
   latestPostTitle: 'Devlog #23: weapons that break',
-  user: {
-    name: 'Rindik',
-    role: 'Developer',
-  },
   stats: {
     1: 'Items in the wiki',
     2: 'Enemies described',

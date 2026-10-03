@@ -101,7 +101,6 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite, language, loca
               title={i.title}
               description={i.description}
               imageUrl={i.imageUrl}
-              price={i.price}
               rating={i.rating}
               reviewsCount={i.reviewsCount}
               badgeLabel={i.badgeLabel}

@@ -24,16 +24,11 @@ export const socialLinks = [
   { id: 3, platform: 'GitHub', url: 'https://github.com/NotRindik/Elizhabet', icon: githubIcon },
 ];
 
-export const currentUser = {
-  avatarUrl: 'https://placehold.co/80x80/e0a03c/1b1726?text=R',
-  email: 'rina@example.com',
-};
-
 export const stats = [
-  { id: 1, value: 48, change: 12, isPositive: true },
-  { id: 2, value: 23, change: 4, isPositive: true },
-  { id: 3, value: 7, change: 0, isPositive: true },
-  { id: 4, value: 15, change: 8, isPositive: false },
+  { id: 1, value: 0, change: 0, isPositive: true },
+  { id: 2, value: 0, change: 0, isPositive: true },
+  { id: 3, value: 0, change: 0, isPositive: true },
+  { id: 4, value: 0, change: 0, isPositive: true },
 ];
 
 export const latestPost = { id: 1 };
