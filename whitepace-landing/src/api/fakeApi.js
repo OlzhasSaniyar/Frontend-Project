@@ -2,7 +2,7 @@ import { items, categories } from '../data/items';
 import { contentTexts } from '../localization';
 import { withTexts } from '../utils/localize';
 
-const DELAY_MS = 600;
+const DELAY_MS = 200;
 
 export function fetchItems({ category, query, language }, signal) {
   return new Promise((resolve, reject) => {

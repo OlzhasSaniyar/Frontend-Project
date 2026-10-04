@@ -1,12 +1,12 @@
 import PropTypes from 'prop-types';
 import './LinkGrid.css';
 
-function LinkGrid({ items, columns = 2 }) {
+function LinkGrid({ items, columns = 2, onItemClick }) {
   return (
     <ul className="link-grid" style={{ '--cols': columns }}>
       {items.map((item) => (
         <li key={item.id}>
-          <a href={item.link}>
+          <a href={item.link} onClick={onItemClick ? () => onItemClick(item) : undefined}>
             {item.icon && <span className="link-grid__icon" aria-hidden="true">{item.icon}</span>}
             {item.label}
           </a>
@@ -26,6 +26,7 @@ LinkGrid.propTypes = {
     })
   ).isRequired,
   columns: PropTypes.number,
+  onItemClick: PropTypes.func,
 };
 
 export default LinkGrid;

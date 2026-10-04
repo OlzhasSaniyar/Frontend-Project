@@ -254,21 +254,4 @@ export default {
       badgeLabel: 'Companion',
     },
   },
-  comments: {
-    1: {
-      authorName: 'Alex',
-      authorRole: 'Player',
-      text: 'The grappling hook that swings around an enemy is a great idea, waiting for the demo!',
-    },
-    2: {
-      authorName: 'Mira',
-      authorRole: 'Tester',
-      text: 'Weapons break fast: I had to carry three axes at once.',
-    },
-    3: {
-      authorName: 'Dan',
-      authorRole: 'Artist',
-      text: 'I will send new armor sprites this week.',
-    },
-  },
 };

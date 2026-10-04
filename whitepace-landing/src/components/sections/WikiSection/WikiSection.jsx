@@ -17,9 +17,7 @@ import './WikiSection.css';
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DELAY_MS = 500;
 
-function WikiSection({ categories, favoriteIds, onToggleFavorite, language, locale, t }) {
-  const [activeCategory, setActiveCategory] = useState(categories[0]);
-  const [searchInput, setSearchInput] = useState('');
+function WikiSection({ categories, favoriteIds, onToggleFavorite, language, locale, t, searchInput, onSearchChange, activeCategory, onCategoryChange }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('default');
   const [currentPage, setCurrentPage] = useState(1);
@@ -59,15 +57,14 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite, language, loca
   }, [activeCategory, categories, t]);
 
   useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory]);
+
+  useEffect(() => {
     if (previousPage.current === currentPage) return;
     previousPage.current = currentPage;
     document.getElementById('wiki')?.scrollIntoView({ behavior: 'smooth' });
   }, [currentPage]);
-
-  const handleCategorySelect = (category) => {
-    setActiveCategory(category);
-    setCurrentPage(1);
-  };
 
   const handleSortChange = (value) => {
     setSortBy(value);
@@ -85,9 +82,9 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite, language, loca
 
   return (
     <Panel id="wiki" title={t.wiki.title} subtitle={t.wiki.subtitle} span={12}>
-      <CategoryFilter categories={categories} activeCategory={activeCategory} onSelect={handleCategorySelect} labels={t.categories} />
+      <CategoryFilter categories={categories} activeCategory={activeCategory} onSelect={onCategoryChange} labels={t.categories} />
       <div className="wiki-toolbar">
-        <SearchBar value={searchInput} onChange={setSearchInput} label={t.search.label} placeholder={t.search.placeholder} />
+        <SearchBar value={searchInput} onChange={onSearchChange} label={t.search.label} placeholder={t.search.placeholder} />
         <SortDropdown value={sortBy} options={sortOptions} onChange={handleSortChange} label={t.sort.label} />
       </div>
       {isLoading && <p className="wiki-status">{t.wiki.loading}</p>}
@@ -137,6 +134,10 @@ WikiSection.propTypes = {
   language: PropTypes.string.isRequired,
   locale: PropTypes.string.isRequired,
   t: PropTypes.object.isRequired,
+  searchInput: PropTypes.string.isRequired,
+  onSearchChange: PropTypes.func.isRequired,
+  activeCategory: PropTypes.string.isRequired,
+  onCategoryChange: PropTypes.func.isRequired,
 };
 
 export default WikiSection;

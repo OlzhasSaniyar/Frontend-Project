@@ -2,7 +2,7 @@
 
 :root {
   --bg: #577eb1;
-  --banner-offset: 600px;
+  --banner-offset: clamp(260px, 23.4vw, 800px);
 
 
   --surface-dark: #f33232be;

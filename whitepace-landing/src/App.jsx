@@ -38,6 +38,8 @@ function App() {
   const [authMode, setAuthMode] = useState(null);
   const [isHydrated, setIsHydrated] = useState(false);
   const [language, setLanguage] = useState(getInitialLanguage);
+  const [searchInput, setSearchInput] = useState('');
+  const [activeCategory, setActiveCategory] = useState(categories[0]);
 
   useEffect(() => {
     setFavoriteIds(readJson('favorites', []));
@@ -93,6 +95,11 @@ function App() {
     const isFavorite = favoriteIds.includes(item.id);
     setFavoriteIds(isFavorite ? favoriteIds.filter((id) => id !== item.id) : [...favoriteIds, item.id]);
     setToast(format(isFavorite ? ui.toast.removed : ui.toast.added, { title: item.title }));
+  };
+
+  const handleLinkSearch = (item) => {
+    setActiveCategory(categories[0]);
+    setSearchInput(item.label);
   };
 
   const handleAuthSubmit = ({ name, email }) => {
@@ -163,10 +170,10 @@ function App() {
               t={ui.comments}
             />
             <Panel title={ui.panels.characters.title} subtitle={ui.panels.characters.subtitle} span={5}>
-              <LinkGrid items={withLabels(npcs, content.npcs)} columns={2} />
+              <LinkGrid items={withLabels(npcs, content.npcs)} columns={2} onItemClick={handleLinkSearch} />
             </Panel>
             <Panel title={ui.panels.bosses.title} subtitle={ui.panels.bosses.subtitle} span={7}>
-              <LinkGrid items={withLabels(bosses, content.bosses)} columns={3} />
+              <LinkGrid items={withLabels(bosses, content.bosses)} columns={3} onItemClick={handleLinkSearch} />
             </Panel>
             <WikiSection
               categories={categories}
@@ -175,6 +182,10 @@ function App() {
               language={language}
               locale={locale}
               t={ui}
+              searchInput={searchInput}
+              onSearchChange={setSearchInput}
+              activeCategory={activeCategory}
+              onCategoryChange={setActiveCategory}
             />
           </div>
         </Container>

@@ -256,17 +256,17 @@ export default {
   },
   comments: {
     1: {
-      authorName: 'Алекс',
+      authorName: 'Жамалов Ильяс',
       authorRole: 'Игрок',
-      text: 'Крюк-кошка с вращением вокруг врага — отличная идея, жду демо!',
+      text: 'Крюк-кошка с вращением вокруг врага ваще по кафу сделана уах вася',
     },
     2: {
-      authorName: 'Мира',
+      authorName: 'Adilzhanchik',
       authorRole: 'Тестировщик',
       text: 'Оружие ломается быстро: пришлось носить с собой сразу три топора.',
     },
     3: {
-      authorName: 'Дэн',
+      authorName: 'Saniyar Olzhas',
       authorRole: 'Художник',
       text: 'Скину новые спрайты брони на этой неделе.',
     },
