@@ -1,12 +1,18 @@
-import PropTypes from 'prop-types';
 import Logo from '../../ui/Logo/Logo';
+import { useTheme } from '../../../context/ThemeContext';
+import { useLanguage } from '../../../context/LanguageContext';
+import { socialLinks, logo, logoDark } from '../../../data/site';
 import './Footer.css';
 
-function Footer({ logo, copyrightText, socialLinks }) {
+function Footer() {
+  const { isDarkMode } = useTheme();
+  const { ui } = useLanguage();
+  const currentLogo = isDarkMode ? logoDark : logo;
+
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <Logo src={logo.src} altText={logo.altText} width={logo.width} height={logo.height} />
+        <Logo src={currentLogo.src} altText={currentLogo.altText} width={currentLogo.width} height={currentLogo.height} />
         <ul className="footer__social">
           {socialLinks.map((s) => (
             <li key={s.id}>
@@ -17,23 +23,10 @@ function Footer({ logo, copyrightText, socialLinks }) {
             </li>
           ))}
         </ul>
-        <p className="footer__copy">{copyrightText}</p>
+        <p className="footer__copy">{ui.footer.copyright}</p>
       </div>
     </footer>
   );
 }
-
-Footer.propTypes = {
-  logo: PropTypes.object.isRequired,
-  copyrightText: PropTypes.string.isRequired,
-  socialLinks: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.number.isRequired,
-      platform: PropTypes.string.isRequired,
-      url: PropTypes.string.isRequired,
-      icon: PropTypes.string.isRequired,
-    })
-  ).isRequired,
-};
 
 export default Footer;

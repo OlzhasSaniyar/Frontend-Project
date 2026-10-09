@@ -1,15 +1,24 @@
 import { useState, useEffect } from 'react';
-import PropTypes from 'prop-types';
 import Logo from '../../ui/Logo/Logo';
 import Button from '../../ui/Button/Button';
 import Navigation from '../Navigation/Navigation';
 import UserProfile from '../UserProfile/UserProfile';
 import LanguageSwitcher from '../../ui/LanguageSwitcher/LanguageSwitcher';
+import { useTheme } from '../../../context/ThemeContext';
+import { useAuth } from '../../../context/AuthContext';
+import { useFavorites } from '../../../context/FavoritesContext';
+import { useLanguage } from '../../../context/LanguageContext';
+import { navItems, logo, logoDark } from '../../../data/site';
+import { withLabels } from '../../../utils/localize';
 import './Header.css';
 
 const MOBILE_BREAKPOINT = 768;
 
-function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMode, onToggleTheme, favoritesCount, languages, language, onLanguageChange, onLoginClick, onRegisterClick, onLogout, t }) {
+function Header() {
+  const { isDarkMode, toggleTheme } = useTheme();
+  const { user, isLoading, openAuth, logout } = useAuth();
+  const { favoritesCount } = useFavorites();
+  const { language, changeLanguage, languages, ui: t } = useLanguage();
   const [isMobile, setIsMobile] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -24,28 +33,30 @@ function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMo
     if (!isMobile) setIsMenuOpen(false);
   }, [isMobile]);
 
+  const currentLogo = isDarkMode ? logoDark : logo;
+
   return (
     <header className="header">
       <div className="header__inner">
-        <Logo src={logo.src} altText={logo.altText} width={logo.width} height={logo.height} />
-        {(!isMobile || isMenuOpen) && <Navigation navItems={navItems} isMobile={isMobile} />}
+        <Logo src={currentLogo.src} altText={currentLogo.altText} width={currentLogo.width} height={currentLogo.height} />
+        {(!isMobile || isMenuOpen) && <Navigation navItems={withLabels(navItems, t.nav)} isMobile={isMobile} />}
         <div className="header__actions">
           <span className="header__favorites" title={t.header.favorites}>
             ♥ {favoritesCount}
           </span>
-          <Button text={isDarkMode ? t.header.themeLight : t.header.themeDark} variant="secondary" onClick={onToggleTheme} />
-          <LanguageSwitcher languages={languages} value={language} onChange={onLanguageChange} label={t.header.language} />
-          {user ? (
+          <Button text={isDarkMode ? t.header.themeLight : t.header.themeDark} variant="secondary" onClick={toggleTheme} />
+          <LanguageSwitcher languages={languages} value={language} onChange={changeLanguage} label={t.header.language} />
+          {!isLoading && (user ? (
             <>
               <UserProfile user={user} t={t.user} />
-              <Button text={t.header.logout} variant="outline" onClick={onLogout} />
+              <Button text={t.header.logout} variant="outline" onClick={logout} />
             </>
           ) : (
             <>
-              <Button text={buttonText} variant="outline" onClick={onLoginClick} />
-              <Button text={registerButtonText} onClick={onRegisterClick} />
+              <Button text={t.header.login} variant="outline" onClick={() => openAuth('login')} />
+              <Button text={t.header.register} onClick={() => openAuth('register')} />
             </>
-          )}
+          ))}
           {isMobile && (
             <button className="header__burger" aria-expanded={isMenuOpen} aria-label={t.header.menu} onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? '✕' : '☰'}
@@ -56,28 +67,5 @@ function Header({ logo, navItems, user, buttonText, registerButtonText, isDarkMo
     </header>
   );
 }
-
-Header.propTypes = {
-  logo: PropTypes.shape({
-    src: PropTypes.string.isRequired,
-    altText: PropTypes.string.isRequired,
-    width: PropTypes.number,
-    height: PropTypes.number,
-  }).isRequired,
-  navItems: PropTypes.array.isRequired,
-  user: PropTypes.object,
-  buttonText: PropTypes.string.isRequired,
-  registerButtonText: PropTypes.string.isRequired,
-  isDarkMode: PropTypes.bool.isRequired,
-  onToggleTheme: PropTypes.func.isRequired,
-  favoritesCount: PropTypes.number.isRequired,
-  languages: PropTypes.array.isRequired,
-  language: PropTypes.string.isRequired,
-  onLanguageChange: PropTypes.func.isRequired,
-  onLoginClick: PropTypes.func.isRequired,
-  onRegisterClick: PropTypes.func.isRequired,
-  onLogout: PropTypes.func.isRequired,
-  t: PropTypes.object.isRequired,
-};
 
 export default Header;

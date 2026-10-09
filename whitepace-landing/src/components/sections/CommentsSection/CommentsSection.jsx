@@ -1,13 +1,18 @@
 import { useState } from 'react';
-import PropTypes from 'prop-types';
 import Panel from '../../ui/Panel/Panel';
 import Button from '../../ui/Button/Button';
 import Comment from '../../blog/Comment/Comment';
 import CommentForm from '../../blog/CommentForm/CommentForm';
-import { formatDate } from '../../../utils/localize';
+import { useAuth } from '../../../context/AuthContext';
+import { useLanguage } from '../../../context/LanguageContext';
+import { comments as baseComments } from '../../../data/comments';
+import { formatDate, withTexts } from '../../../utils/localize';
 import './CommentsSection.css';
 
-function CommentsSection({ postTitle, comments, user, locale, onLoginClick, t }) {
+function CommentsSection() {
+  const { user, openAuth } = useAuth();
+  const { locale, content, ui } = useLanguage();
+  const t = ui.comments;
   const [addedComments, setAddedComments] = useState([]);
 
   const handleAddComment = (text) => {
@@ -15,12 +20,12 @@ function CommentsSection({ postTitle, comments, user, locale, onLoginClick, t })
     setAddedComments([...addedComments, newComment]);
   };
 
-  const allComments = [...comments, ...addedComments].map((c) =>
+  const allComments = [...withTexts(baseComments, content.comments), ...addedComments].map((c) =>
     c.isOwn && user ? { ...c, authorName: user.name, authorRole: user.role } : c
   );
 
   return (
-    <Panel id="forum" title={t.title} subtitle={postTitle} span={4}>
+    <Panel id="forum" title={t.title} subtitle={content.latestPostTitle} span={4}>
       <div className="comments-list">
         {allComments.map((c) => (
           <Comment key={c.id} authorName={c.authorName} authorRole={c.authorRole} avatar={c.avatar} text={c.text} date={formatDate(c.date, locale)} />
@@ -31,24 +36,11 @@ function CommentsSection({ postTitle, comments, user, locale, onLoginClick, t })
       ) : (
         <div className="comments-login">
           <p>{t.loginRequired}</p>
-          <Button text={t.loginButton} variant="outline" onClick={onLoginClick} />
+          <Button text={t.loginButton} variant="outline" onClick={() => openAuth('login')} />
         </div>
       )}
     </Panel>
   );
 }
-
-CommentsSection.propTypes = {
-  postTitle: PropTypes.string.isRequired,
-  comments: PropTypes.array.isRequired,
-  user: PropTypes.shape({
-    name: PropTypes.string.isRequired,
-    role: PropTypes.string.isRequired,
-    avatarUrl: PropTypes.string.isRequired,
-  }),
-  locale: PropTypes.string.isRequired,
-  onLoginClick: PropTypes.func.isRequired,
-  t: PropTypes.object.isRequired,
-};
 
 export default CommentsSection;

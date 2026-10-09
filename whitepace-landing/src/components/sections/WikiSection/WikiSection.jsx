@@ -11,13 +11,15 @@ import ItemDetails from '../../wiki/ItemDetails/ItemDetails';
 import { fetchItems } from '../../../api/fakeApi';
 import { sortValues } from '../../../data/items';
 import { sortItems } from '../../../utils/sortItems';
+import { useLanguage } from '../../../context/LanguageContext';
 import { format } from '../../../utils/localize';
 import './WikiSection.css';
 
 const ITEMS_PER_PAGE = 6;
 const SEARCH_DELAY_MS = 500;
 
-function WikiSection({ categories, favoriteIds, onToggleFavorite, language, locale, t, searchInput, onSearchChange, activeCategory, onCategoryChange }) {
+function WikiSection({ categories, searchInput, onSearchChange, activeCategory, onCategoryChange }) {
+  const { language, locale, ui: t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('default');
   const [currentPage, setCurrentPage] = useState(1);
@@ -95,6 +97,7 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite, language, loca
           {pageItems.map((i) => (
             <Card
               key={i.id}
+              id={i.id}
               title={i.title}
               description={i.description}
               imageUrl={i.imageUrl}
@@ -103,8 +106,6 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite, language, loca
               badgeLabel={i.badgeLabel}
               badgeColor={i.badgeColor}
               isLocked={i.isLocked}
-              isFavorite={favoriteIds.includes(i.id)}
-              onToggleFavorite={() => onToggleFavorite(i)}
               onDetails={() => setSelectedItemId(i.id)}
               t={t}
             />
@@ -116,8 +117,6 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite, language, loca
         {selectedItem && (
           <ItemDetails
             item={selectedItem}
-            isFavorite={favoriteIds.includes(selectedItem.id)}
-            onToggleFavorite={() => onToggleFavorite(selectedItem)}
             onClose={closeModal}
             t={t}
           />
@@ -129,11 +128,6 @@ function WikiSection({ categories, favoriteIds, onToggleFavorite, language, loca
 
 WikiSection.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.string).isRequired,
-  favoriteIds: PropTypes.arrayOf(PropTypes.number).isRequired,
-  onToggleFavorite: PropTypes.func.isRequired,
-  language: PropTypes.string.isRequired,
-  locale: PropTypes.string.isRequired,
-  t: PropTypes.object.isRequired,
   searchInput: PropTypes.string.isRequired,
   onSearchChange: PropTypes.func.isRequired,
   activeCategory: PropTypes.string.isRequired,

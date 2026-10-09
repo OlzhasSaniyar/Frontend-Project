@@ -3,13 +3,16 @@ import Badge from '../../ui/Badge/Badge';
 import RatingStars from '../../ui/RatingStars/RatingStars';
 import Button from '../../ui/Button/Button';
 import FavoriteButton from '../../ui/FavoriteButton/FavoriteButton';
+import { useFavorites } from '../../../context/FavoritesContext';
 import './Card.css';
 
 const hideBrokenImage = (e) => {
   e.currentTarget.style.visibility = 'hidden';
 };
 
-function Card({ title, description, imageUrl, rating, reviewsCount, badgeLabel, badgeColor, isLocked, isFavorite = false, onToggleFavorite, onDetails, t }) {
+function Card({ id, title, description, imageUrl, rating, reviewsCount, badgeLabel, badgeColor, isLocked, onDetails, t }) {
+  const { isFavorite, toggleFavorite } = useFavorites();
+
   return (
     <article className="card">
       <img className="card__img" src={imageUrl} alt={title} onError={hideBrokenImage} />
@@ -22,7 +25,7 @@ function Card({ title, description, imageUrl, rating, reviewsCount, badgeLabel, 
         <RatingStars score={rating} reviewsCount={reviewsCount} t={t.rating} />
         <div className="card__bottom">
           <div className="card__actions">
-            <FavoriteButton isFavorite={isFavorite} onToggle={onToggleFavorite} t={t.favorite} />
+            <FavoriteButton isFavorite={isFavorite(id)} onToggle={() => toggleFavorite({ id, title })} t={t.favorite} />
             <Button
               text={isLocked ? t.card.unavailable : t.card.details}
               variant="secondary"
@@ -37,6 +40,7 @@ function Card({ title, description, imageUrl, rating, reviewsCount, badgeLabel, 
 }
 
 Card.propTypes = {
+  id: PropTypes.number.isRequired,
   title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   imageUrl: PropTypes.string.isRequired,
@@ -45,8 +49,6 @@ Card.propTypes = {
   badgeLabel: PropTypes.string.isRequired,
   badgeColor: PropTypes.oneOf(['green', 'red', 'yellow']).isRequired,
   isLocked: PropTypes.bool,
-  isFavorite: PropTypes.bool,
-  onToggleFavorite: PropTypes.func,
   onDetails: PropTypes.func,
   t: PropTypes.object.isRequired,
 };
