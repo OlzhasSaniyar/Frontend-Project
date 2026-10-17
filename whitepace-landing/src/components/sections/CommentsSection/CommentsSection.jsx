@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 import Panel from '../../ui/Panel/Panel';
 import Button from '../../ui/Button/Button';
 import Comment from '../../blog/Comment/Comment';
@@ -9,7 +10,7 @@ import { comments as baseComments } from '../../../data/comments';
 import { formatDate, withTexts } from '../../../utils/localize';
 import './CommentsSection.css';
 
-function CommentsSection() {
+function CommentsSection({ id = 'forum', span = 4 }) {
   const { user, openAuth } = useAuth();
   const { locale, content, ui } = useLanguage();
   const t = ui.comments;
@@ -25,7 +26,7 @@ function CommentsSection() {
   );
 
   return (
-    <Panel id="forum" title={t.title} subtitle={content.latestPostTitle} span={4}>
+    <Panel id={id} title={t.title} subtitle={content.latestPostTitle} span={span}>
       <div className="comments-list">
         {allComments.map((c) => (
           <Comment key={c.id} authorName={c.authorName} authorRole={c.authorRole} avatar={c.avatar} text={c.text} date={formatDate(c.date, locale)} />
@@ -42,5 +43,10 @@ function CommentsSection() {
     </Panel>
   );
 }
+
+CommentsSection.propTypes = {
+  id: PropTypes.string,
+  span: PropTypes.number,
+};
 
 export default CommentsSection;

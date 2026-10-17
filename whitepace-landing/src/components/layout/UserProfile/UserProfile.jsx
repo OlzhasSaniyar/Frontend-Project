@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import './UserProfile.css';
 
 function UserProfile({ user, t }) {
@@ -29,6 +30,9 @@ function UserProfile({ user, t }) {
         <div className="user__menu">
           <span className="user__menu-label">{t.email}</span>
           <strong>{email}</strong>
+          <Link className="user__menu-link" to="/profile" onClick={() => setIsOpen(false)}>{t.profile}</Link>
+          <Link className="user__menu-link" to="/profile/favorites" onClick={() => setIsOpen(false)}>{t.favorites}</Link>
+          <Link className="user__menu-link" to="/profile/settings" onClick={() => setIsOpen(false)}>{t.settings}</Link>
         </div>
       )}
     </div>
@@ -42,7 +46,12 @@ UserProfile.propTypes = {
     role: PropTypes.string.isRequired,
     email: PropTypes.string.isRequired,
   }).isRequired,
-  t: PropTypes.shape({ email: PropTypes.string.isRequired }).isRequired,
+  t: PropTypes.shape({
+    email: PropTypes.string.isRequired,
+    profile: PropTypes.string.isRequired,
+    favorites: PropTypes.string.isRequired,
+    settings: PropTypes.string.isRequired,
+  }).isRequired,
 };
 
 export default UserProfile;

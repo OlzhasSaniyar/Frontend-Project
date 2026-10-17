@@ -39,13 +39,19 @@ export function AuthProvider({ children }) {
     showToast(format(ui.toast.welcome, { name: displayName }));
   };
 
+  const updateProfile = ({ name }) => {
+    const nextUser = { ...storedUser, name, avatarUrl: makeAvatar(name) };
+    setStoredUser(nextUser);
+    localStorage.setItem('user', JSON.stringify(nextUser));
+  };
+
   const logout = () => {
     setStoredUser(null);
     localStorage.removeItem('user');
     showToast(ui.toast.loggedOut);
   };
 
-  const value = { user, isAuthenticated: user !== null, isLoading, authMode, openAuth, closeAuth, login, logout };
+  const value = { user, isAuthenticated: user !== null, isLoading, authMode, openAuth, closeAuth, login, logout, updateProfile };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

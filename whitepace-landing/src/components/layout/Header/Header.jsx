@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import Logo from '../../ui/Logo/Logo';
 import Button from '../../ui/Button/Button';
 import Navigation from '../Navigation/Navigation';
@@ -38,12 +39,16 @@ function Header() {
   return (
     <header className="header">
       <div className="header__inner">
-        <Logo src={currentLogo.src} altText={currentLogo.altText} width={currentLogo.width} height={currentLogo.height} />
-        {(!isMobile || isMenuOpen) && <Navigation navItems={withLabels(navItems, t.nav)} isMobile={isMobile} />}
+        <Link to="/" aria-label={t.header.home}>
+          <Logo src={currentLogo.src} altText={currentLogo.altText} width={currentLogo.width} height={currentLogo.height} />
+        </Link>
+        {(!isMobile || isMenuOpen) && (
+          <Navigation navItems={withLabels(navItems, t.nav)} isMobile={isMobile} onNavigate={() => setIsMenuOpen(false)} />
+        )}
         <div className="header__actions">
-          <span className="header__favorites" title={t.header.favorites}>
+          <Link className="header__favorites" to="/profile/favorites" title={t.header.favorites}>
             ♥ {favoritesCount}
-          </span>
+          </Link>
           <Button text={isDarkMode ? t.header.themeLight : t.header.themeDark} variant="secondary" onClick={toggleTheme} />
           <LanguageSwitcher languages={languages} value={language} onChange={changeLanguage} label={t.header.language} />
           {!isLoading && (user ? (

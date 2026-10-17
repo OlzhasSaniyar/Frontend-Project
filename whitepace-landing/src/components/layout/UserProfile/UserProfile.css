@@ -56,3 +56,14 @@
   font-weight: 700;
   text-transform: uppercase;
 }
+
+.user__menu-link {
+  display: block;
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.user__menu-link:hover {
+  text-decoration: underline;
+}

@@ -13,9 +13,10 @@ export const logoDark = { src: logoDarkSrc, altText: 'ELIZA;BETH', width: 89, he
 export const banner = { src: bannerSrc };
 
 export const navItems = [
-  { id: 1, link: '#devlog' },
-  { id: 2, link: '#wiki' },
-  { id: 3, link: '#forum' },
+  { id: 1, link: '/' },
+  { id: 2, link: '/catalog' },
+  { id: 3, link: '/forum' },
+  { id: 4, link: '/about' },
 ];
 
 export const socialLinks = [

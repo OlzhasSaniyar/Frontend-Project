@@ -3,7 +3,7 @@ import { ToastProvider } from './context/ToastContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { FavoritesProvider } from './context/FavoritesContext';
-import AppContent from './AppContent';
+import AppRoutes from './routes/AppRoutes';
 
 function App() {
   return (
@@ -12,7 +12,7 @@ function App() {
         <ThemeProvider>
           <AuthProvider>
             <FavoritesProvider>
-              <AppContent />
+              <AppRoutes />
             </FavoritesProvider>
           </AuthProvider>
         </ThemeProvider>

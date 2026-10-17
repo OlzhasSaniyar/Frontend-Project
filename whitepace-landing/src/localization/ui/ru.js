@@ -1,5 +1,9 @@
+import pages from './pages.ru';
+
 export default {
+  ...pages,
   header: {
+    home: 'На главную',
     favorites: 'Избранное',
     themeLight: 'Светлая',
     themeDark: 'Тёмная',
@@ -10,12 +14,16 @@ export default {
     language: 'Язык',
   },
   nav: {
-    1: 'Девлог',
+    1: 'Главная',
     2: 'Вики',
     3: 'Форум',
+    4: 'О проекте',
   },
   user: {
     email: 'Почта',
+    profile: 'Профиль',
+    favorites: 'Избранное',
+    settings: 'Настройки',
   },
   hero: {
     heading: 'ELIZA;BETH: вики и девлог',
@@ -56,6 +64,7 @@ export default {
     subtitle: 'Предметы, броня, враги и персонажи игры с описаниями и оценками игроков',
     loading: 'Загрузка…',
     empty: 'Ничего не найдено',
+    reset: 'Сбросить фильтры',
     loadError: 'Не удалось загрузить предметы',
     pageTitle: 'Вики — ELIZA;BETH',
     pageTitleCategory: 'Вики: {category} — ELIZA;BETH',
@@ -136,5 +145,8 @@ export default {
   },
   footer: {
     copyright: '© 2026 ELIZA;BETH. Все права защищены',
+    catalog: 'Вики',
+    forum: 'Форум',
+    about: 'О проекте',
   },
 };

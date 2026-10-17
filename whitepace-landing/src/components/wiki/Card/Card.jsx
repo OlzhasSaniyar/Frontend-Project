@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import Badge from '../../ui/Badge/Badge';
 import RatingStars from '../../ui/RatingStars/RatingStars';
 import Button from '../../ui/Button/Button';
@@ -15,10 +16,16 @@ function Card({ id, title, description, imageUrl, rating, reviewsCount, badgeLab
 
   return (
     <article className="card">
-      <img className="card__img" src={imageUrl} alt={title} onError={hideBrokenImage} />
+      {isLocked ? (
+        <img className="card__img" src={imageUrl} alt={title} onError={hideBrokenImage} />
+      ) : (
+        <Link to={`/item/${id}`} tabIndex={-1} aria-hidden="true">
+          <img className="card__img" src={imageUrl} alt="" onError={hideBrokenImage} />
+        </Link>
+      )}
       <div className="card__body">
         <div className="card__top">
-          <h3>{title}</h3>
+          <h3>{isLocked ? title : <Link className="card__title-link" to={`/item/${id}`}>{title}</Link>}</h3>
           <Badge label={badgeLabel} colorScheme={badgeColor} />
         </div>
         <p className="card__desc">{description}</p>

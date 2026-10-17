@@ -16,7 +16,8 @@
   border-radius: var(--radius);
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a.active {
   background: var(--accent);
   color: var(--text-on-accent);
   border-color: var(--accent);

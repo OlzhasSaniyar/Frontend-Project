@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import './LinkGrid.css';
 
 function LinkGrid({ items, columns = 2, onItemClick }) {
@@ -6,10 +7,10 @@ function LinkGrid({ items, columns = 2, onItemClick }) {
     <ul className="link-grid" style={{ '--cols': columns }}>
       {items.map((item) => (
         <li key={item.id}>
-          <a href={item.link} onClick={onItemClick ? () => onItemClick(item) : undefined}>
+          <Link to={item.link} onClick={onItemClick ? () => onItemClick(item) : undefined}>
             {item.icon && <span className="link-grid__icon" aria-hidden="true">{item.icon}</span>}
             {item.label}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

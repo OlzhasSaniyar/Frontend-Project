@@ -1,13 +1,21 @@
 import PropTypes from 'prop-types';
+import { NavLink } from 'react-router-dom';
 import './Navigation.css';
 
-function Navigation({ navItems, isMobile = false }) {
+function Navigation({ navItems, isMobile = false, onNavigate }) {
   return (
     <nav className={isMobile ? 'nav nav--mobile' : 'nav'}>
       <ul>
         {navItems.map((item) => (
           <li key={item.id}>
-            <a href={item.link}>{item.label}</a>
+            <NavLink
+              to={item.link}
+              end={item.link === '/'}
+              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+              onClick={onNavigate}
+            >
+              {item.label}
+            </NavLink>
           </li>
         ))}
       </ul>
@@ -24,6 +32,7 @@ Navigation.propTypes = {
     })
   ).isRequired,
   isMobile: PropTypes.bool,
+  onNavigate: PropTypes.func,
 };
 
 export default Navigation;

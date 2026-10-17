@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Logo from '../../ui/Logo/Logo';
 import { useTheme } from '../../../context/ThemeContext';
 import { useLanguage } from '../../../context/LanguageContext';
@@ -12,7 +13,14 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <Logo src={currentLogo.src} altText={currentLogo.altText} width={currentLogo.width} height={currentLogo.height} />
+        <Link to="/" aria-label={ui.header.home}>
+          <Logo src={currentLogo.src} altText={currentLogo.altText} width={currentLogo.width} height={currentLogo.height} />
+        </Link>
+        <ul className="footer__social footer__links">
+          <li><Link to="/catalog">{ui.footer.catalog}</Link></li>
+          <li><Link to="/forum">{ui.footer.forum}</Link></li>
+          <li><Link to="/about">{ui.footer.about}</Link></li>
+        </ul>
         <ul className="footer__social">
           {socialLinks.map((s) => (
             <li key={s.id}>

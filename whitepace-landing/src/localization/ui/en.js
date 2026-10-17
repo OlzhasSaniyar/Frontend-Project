@@ -1,5 +1,9 @@
+import pages from './pages.en';
+
 export default {
+  ...pages,
   header: {
+    home: 'Go to home',
     favorites: 'Favorites',
     themeLight: 'Light',
     themeDark: 'Dark',
@@ -10,12 +14,16 @@ export default {
     language: 'Language',
   },
   nav: {
-    1: 'Devlog',
+    1: 'Home',
     2: 'Wiki',
     3: 'Forum',
+    4: 'About',
   },
   user: {
     email: 'Email',
+    profile: 'Profile',
+    favorites: 'Favorites',
+    settings: 'Settings',
   },
   hero: {
     heading: 'ELIZA;BETH: wiki and devlog',
@@ -56,6 +64,7 @@ export default {
     subtitle: 'Items, armor, enemies and characters of the game with descriptions and player ratings',
     loading: 'Loading…',
     empty: 'Nothing found',
+    reset: 'Reset filters',
     loadError: 'Failed to load items',
     pageTitle: 'Wiki — ELIZA;BETH',
     pageTitleCategory: 'Wiki: {category} — ELIZA;BETH',
@@ -136,5 +145,8 @@ export default {
   },
   footer: {
     copyright: '© 2026 ELIZA;BETH. All rights reserved',
+    catalog: 'Wiki',
+    forum: 'Forum',
+    about: 'About',
   },
 };
