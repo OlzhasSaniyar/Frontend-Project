@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Panel from '../../ui/Panel/Panel';
 import Button from '../../ui/Button/Button';
 import Comment from '../../blog/Comment/Comment';
@@ -11,9 +12,11 @@ import { formatDate, withTexts } from '../../../utils/localize';
 import './CommentsSection.css';
 
 function CommentsSection({ id = 'forum', span = 4 }) {
-  const { user, openAuth } = useAuth();
+  const { user } = useAuth();
   const { locale, content, ui } = useLanguage();
   const t = ui.comments;
+  const navigate = useNavigate();
+  const location = useLocation();
   const [addedComments, setAddedComments] = useState([]);
 
   const handleAddComment = (text) => {
@@ -37,7 +40,7 @@ function CommentsSection({ id = 'forum', span = 4 }) {
       ) : (
         <div className="comments-login">
           <p>{t.loginRequired}</p>
-          <Button text={t.loginButton} variant="outline" onClick={() => openAuth('login')} />
+          <Button text={t.loginButton} variant="outline" onClick={() => navigate('/login', { state: { from: location } })} />
         </div>
       )}
     </Panel>

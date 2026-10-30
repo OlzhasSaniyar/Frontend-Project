@@ -6,7 +6,6 @@ import Container from '../components/ui/Container/Container';
 import Toast from '../components/ui/Toast/Toast';
 import ScrollProgress from '../components/ui/ScrollProgress/ScrollProgress';
 import ParallaxBanner from '../components/ui/ParallaxBanner/ParallaxBanner';
-import AuthModal from '../components/auth/AuthModal/AuthModal';
 import { banner } from '../data/site';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
@@ -44,7 +43,6 @@ function MainLayout() {
         </Container>
       </main>
       <Footer />
-      <AuthModal />
       <Toast message={toast} />
     </div>
   );

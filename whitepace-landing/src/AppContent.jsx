@@ -7,7 +7,6 @@ import LinkGrid from './components/ui/LinkGrid/LinkGrid';
 import ParallaxBanner from './components/ui/ParallaxBanner/ParallaxBanner';
 import Toast from './components/ui/Toast/Toast';
 import ScrollProgress from './components/ui/ScrollProgress/ScrollProgress';
-import AuthModal from './components/auth/AuthModal/AuthModal';
 import HeroSection from './components/sections/HeroSection/HeroSection';
 import StatsSection from './components/sections/StatsSection/StatsSection';
 import WikiSection from './components/sections/WikiSection/WikiSection';
@@ -78,7 +77,6 @@ function AppContent() {
         </Container>
       </main>
       <Footer />
-      <AuthModal />
       <Toast message={toast} />
     </div>
   );

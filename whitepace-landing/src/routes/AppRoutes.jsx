@@ -7,6 +7,7 @@ import ItemPage from '../pages/ItemPage/ItemPage';
 import ForumPage from '../pages/ForumPage/ForumPage';
 import AboutPage from '../pages/AboutPage/AboutPage';
 import LoginPage from '../pages/LoginPage/LoginPage';
+import RegisterPage from '../pages/RegisterPage/RegisterPage';
 import ProfileLayout from '../pages/ProfilePage/ProfileLayout';
 import ProfileOverview from '../pages/ProfilePage/ProfileOverview';
 import ProfileFavorites from '../pages/ProfilePage/ProfileFavorites';
@@ -23,6 +24,7 @@ function AppRoutes() {
         <Route path="forum" element={<ForumPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="login" element={<LoginPage />} />
+        <Route path="register" element={<RegisterPage />} />
 
         {/* Личный кабинет: защищён + вложенные маршруты */}
         <Route

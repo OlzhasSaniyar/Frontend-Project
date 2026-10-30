@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Panel from '../../components/ui/Panel/Panel';
 import AuthForm from '../../components/auth/AuthForm/AuthForm';
@@ -12,7 +12,6 @@ function LoginPage() {
   const { login, isAuthenticated, isLoading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [mode, setMode] = useState('login');
   const from = location.state?.from;
   const target = from ? `${from.pathname}${from.search}` : '/';
 
@@ -30,8 +29,8 @@ function LoginPage() {
 
   return (
     <div className="login-page">
-      <Panel title={mode === 'register' ? ui.auth.registerTitle : ui.login.title} subtitle={from ? ui.login.subtitle : ui.login.plainSubtitle} span={12}>
-        <AuthForm key={mode} mode={mode} onSubmit={handleSubmit} onSwitchMode={setMode} t={ui.auth} />
+      <Panel title={ui.login.title} subtitle={from ? ui.login.subtitle : ui.login.plainSubtitle} span={12}>
+        <AuthForm mode="login" onSubmit={handleSubmit} onSwitchMode={() => navigate('/register')} t={ui.auth} />
       </Panel>
     </div>
   );

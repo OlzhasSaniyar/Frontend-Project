@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from '../../ui/Logo/Logo';
 import Button from '../../ui/Button/Button';
 import Navigation from '../Navigation/Navigation';
@@ -17,9 +17,11 @@ const MOBILE_BREAKPOINT = 768;
 
 function Header() {
   const { isDarkMode, toggleTheme } = useTheme();
-  const { user, isLoading, openAuth, logout } = useAuth();
+  const { user, isLoading, logout } = useAuth();
   const { favoritesCount } = useFavorites();
   const { language, changeLanguage, languages, ui: t } = useLanguage();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [isMobile, setIsMobile] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -58,8 +60,8 @@ function Header() {
             </>
           ) : (
             <>
-              <Button text={t.header.login} variant="outline" onClick={() => openAuth('login')} />
-              <Button text={t.header.register} onClick={() => openAuth('register')} />
+              <Button text={t.header.login} variant="outline" onClick={() => navigate('/login', { state: { from: location } })} />
+              <Button text={t.header.register} onClick={() => navigate('/register')} />
             </>
           ))}
           {isMobile && (

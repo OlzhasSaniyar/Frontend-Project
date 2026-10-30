@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { useLanguage } from './LanguageContext';
 import { useToast } from './ToastContext';
@@ -15,7 +15,6 @@ export function AuthProvider({ children }) {
   const { showToast } = useToast();
   const [storedUser, setStoredUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [authMode, setAuthMode] = useState(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -25,17 +24,18 @@ export function AuthProvider({ children }) {
     return () => clearTimeout(timer);
   }, []);
 
-  const user = useMemo(() => (storedUser ? { ...storedUser, role: ui.auth.defaultRole } : null), [storedUser, ui]);
+  const user = useMemo(() => {
+    if (!storedUser) return null;
+    const roles = storedUser.roles || [];
+    const role = roles.length > 0 ? roles.map((key) => ui.register.roles[key]).join(', ') : ui.auth.defaultRole;
+    return { ...storedUser, role };
+  }, [storedUser, ui]);
 
-  const openAuth = useCallback((mode) => setAuthMode(mode), []);
-  const closeAuth = useCallback(() => setAuthMode(null), []);
-
-  const login = ({ name, email }) => {
+  const login = ({ name, email, roles }) => {
     const displayName = name || email.split('@')[0];
-    const nextUser = { name: displayName, email, avatarUrl: makeAvatar(displayName) };
+    const nextUser = { name: displayName, email, avatarUrl: makeAvatar(displayName), roles: roles || [] };
     setStoredUser(nextUser);
     localStorage.setItem('user', JSON.stringify(nextUser));
-    setAuthMode(null);
     showToast(format(ui.toast.welcome, { name: displayName }));
   };
 
@@ -51,7 +51,7 @@ export function AuthProvider({ children }) {
     showToast(ui.toast.loggedOut);
   };
 
-  const value = { user, isAuthenticated: user !== null, isLoading, authMode, openAuth, closeAuth, login, logout, updateProfile };
+  const value = { user, isAuthenticated: user !== null, isLoading, login, logout, updateProfile };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
