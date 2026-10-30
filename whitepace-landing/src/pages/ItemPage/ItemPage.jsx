@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Panel from '../../components/ui/Panel/Panel';
 import Button from '../../components/ui/Button/Button';
@@ -26,6 +26,7 @@ function ItemPage() {
   const navigate = useNavigate();
   const { ui: t, content } = useLanguage();
   const { isFavorite, toggleFavorite } = useFavorites();
+  const [failedMedia, setFailedMedia] = useState(null);
 
   const allItems = useMemo(() => withTexts(items, content.items), [content]);
   const index = allItems.findIndex((i) => String(i.id) === id);
@@ -117,12 +118,16 @@ function ItemPage() {
                 {s.key === 'usage' && (
                   <>
                     {renderList(usage)}
-                    {extra.media && (
-                      <figure className="item-media">
-                        <img src={extra.media} alt={`${item.title}: ${t.item.mediaCaption}`} onError={(e) => e.currentTarget.closest('figure').remove()} />
-                        <figcaption>{t.item.mediaCaption}</figcaption>
-                      </figure>
-                    )}
+                    {extra.media && failedMedia !== extra.media && (
+                    <figure className="item-media">
+                      <img
+                        src={extra.media}
+                        alt={`${item.title}: ${t.item.mediaCaption}`}
+                        onError={() => setFailedMedia(extra.media)}
+                      />
+                      <figcaption>{t.item.mediaCaption}</figcaption>
+                    </figure>
+                  )}
                   </>
                 )}
 
