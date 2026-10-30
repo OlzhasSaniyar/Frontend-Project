@@ -26,7 +26,7 @@ function AppRoutes() {
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
 
-        {/* Личный кабинет: защищён + вложенные маршруты */}
+        {}
         <Route
           path="profile"
           element={
@@ -40,7 +40,7 @@ function AppRoutes() {
           <Route path="settings" element={<ProfileSettings />} />
         </Route>
 
-        {/* Старые адреса */}
+        {}
         <Route path="wiki" element={<Navigate to="/catalog" replace />} />
         <Route path="favorites" element={<Navigate to="/profile/favorites" replace />} />
 
