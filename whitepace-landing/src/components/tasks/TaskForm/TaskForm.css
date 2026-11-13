@@ -1,0 +1,30 @@
+.task-form {
+  margin-bottom: 20px;
+}
+
+.task-form__row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.task-form__input {
+  flex: 1 1 260px;
+  font: inherit;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.task-form__input::placeholder {
+  color: var(--muted);
+}
+
+.task-form__error {
+  margin-top: 8px;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 0.9rem;
+}

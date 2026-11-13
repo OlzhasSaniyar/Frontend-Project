@@ -17,6 +17,8 @@ export const navItems = [
   { id: 2, link: '/catalog' },
   { id: 3, link: '/forum' },
   { id: 4, link: '/about' },
+  { id: 5, link: '/users' },
+  { id: 6, link: '/tasks' },
 ];
 
 export const socialLinks = [

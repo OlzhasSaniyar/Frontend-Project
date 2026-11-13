@@ -5,7 +5,7 @@ import './RegisterForm.css';
 
 const COUNTRY_KEYS = ['ru', 'kz', 'by', 'ua', 'other'];
 const GENDER_KEYS = ['male', 'female'];
-const ROLE_KEYS = ['writer', 'reader'];
+const ROLE_KEYS = ['artist', 'writer', 'modder', 'musician', 'translator', 'reader'];
 const MIN_PASSWORD_LENGTH = 6;
 const MIN_AGE = 18;
 
@@ -43,7 +43,6 @@ function RegisterForm({ t, onRegister }) {
     setErrors(next);
   };
 
-  // Общий обработчик для всех полей со значением-строкой (доп. задание)
   const handleChange = (event) => {
     const field = event.target.name;
     const value = event.target.value;

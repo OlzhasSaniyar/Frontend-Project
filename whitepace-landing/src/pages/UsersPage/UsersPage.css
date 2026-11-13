@@ -1,0 +1,25 @@
+.users-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.users-status {
+  padding: 40px 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.users-status--error {
+  color: var(--red);
+}
+
+.users-count {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}

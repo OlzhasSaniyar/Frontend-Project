@@ -18,6 +18,8 @@ export default {
     2: 'Wiki',
     3: 'Forum',
     4: 'About',
+    5: 'Users',
+    6: 'Tasks',
   },
   user: {
     email: 'Email',

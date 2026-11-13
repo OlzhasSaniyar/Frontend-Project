@@ -13,6 +13,10 @@ import ProfileOverview from '../pages/ProfilePage/ProfileOverview';
 import ProfileFavorites from '../pages/ProfilePage/ProfileFavorites';
 import ProfileSettings from '../pages/ProfilePage/ProfileSettings';
 import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
+import Lab9Page from '../pages/Lab9Page/Lab9Page';
+import UsersPage from '../pages/UsersPage/UsersPage';
+import TasksPage from '../pages/TasksPage/TasksPage';
+import UserDetailsPage from '../pages/UserDetailsPage/UserDetailsPage';
 
 function AppRoutes() {
   return (
@@ -23,10 +27,14 @@ function AppRoutes() {
         <Route path="item/:id" element={<ItemPage />} />
         <Route path="forum" element={<ForumPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="lab9" element={<Lab9Page />} />
+        <Route path="users" element={<UsersPage />} />
+        <Route path="users/:id" element={<UserDetailsPage />} />
+        <Route path="tasks" element={<TasksPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
 
-        {}
+        {/* Личный кабинет: защищён + вложенные маршруты */}
         <Route
           path="profile"
           element={
@@ -40,7 +48,7 @@ function AppRoutes() {
           <Route path="settings" element={<ProfileSettings />} />
         </Route>
 
-        {}
+        {/* Старые адреса */}
         <Route path="wiki" element={<Navigate to="/catalog" replace />} />
         <Route path="favorites" element={<Navigate to="/profile/favorites" replace />} />
 

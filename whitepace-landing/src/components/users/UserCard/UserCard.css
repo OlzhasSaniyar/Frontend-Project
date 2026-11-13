@@ -1,0 +1,50 @@
+.user-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.user-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-color);
+}
+
+.user-card__name {
+  font-size: 1.1rem;
+}
+
+.user-card__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.user-card__name a:hover {
+  text-decoration: underline;
+}
+
+.user-card__info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.user-card__info dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.user-card__info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.user-card .btn {
+  align-self: flex-start;
+}
