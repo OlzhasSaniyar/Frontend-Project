@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import Panel from '../../ui/Panel/Panel';
+import Panel from '../../common/Panel/Panel';
 import StatCard from '../../stats/StatCard/StatCard';
 import './StatsSection.css';
 

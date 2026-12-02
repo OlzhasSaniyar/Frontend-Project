@@ -1,0 +1,25 @@
+.auth {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+}
+
+.auth__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.auth__form-error {
+  padding: 10px 12px;
+  color: var(--red);
+  font-weight: 700;
+  border: 2px solid var(--red);
+  background: var(--card-bg);
+}
+
+.auth__switch {
+  color: var(--blue);
+  text-decoration: underline;
+  font-size: 0.9rem;
+}

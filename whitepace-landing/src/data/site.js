@@ -1,5 +1,5 @@
 import logoSrc from '../assets/logo.png';
-import logoDarkSrc  from '../assets/Logo_dark.png';
+import logoDarkSrc from '../assets/Logo_dark.png';
 
 import bannerSrc from '../assets/banner.png';
 import discordIcon from '../assets/icons/discord.svg';
@@ -14,11 +14,11 @@ export const banner = { src: bannerSrc };
 
 export const navItems = [
   { id: 1, link: '/' },
-  { id: 2, link: '/catalog' },
-  { id: 3, link: '/forum' },
-  { id: 4, link: '/about' },
-  { id: 5, link: '/users' },
-  { id: 6, link: '/tasks' },
+  { id: 2, link: '/wiki' },
+  { id: 3, link: '/products' },
+  { id: 4, link: '/forum' },
+  { id: 5, link: '/playtest' },
+  { id: 6, link: '/about' },
 ];
 
 export const socialLinks = [

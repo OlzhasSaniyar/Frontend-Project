@@ -1,0 +1,9 @@
+.login-page {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.login-page .auth__switch {
+  display: inline-block;
+  margin-top: 16px;
+}

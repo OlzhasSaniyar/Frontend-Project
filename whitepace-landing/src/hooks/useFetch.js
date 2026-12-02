@@ -1,42 +1,57 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-function useFetch(url) {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+async function fetchJson(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) {
+    const httpError = new Error(`HTTP ${response.status}`);
+    httpError.status = response.status;
+    throw httpError;
+  }
+  return response.json();
+}
+
+function useFetch(key, fetcher) {
+  const [result, setResult] = useState({ key: null, attempt: 0, data: null, error: null });
   const [attempt, setAttempt] = useState(0);
+  const fetcherRef = useRef(fetcher);
 
   useEffect(() => {
+    fetcherRef.current = fetcher;
+  });
+
+  useEffect(() => {
+    if (key === null) return undefined;
+
     const controller = new AbortController();
+    const run = fetcherRef.current ?? ((signal) => fetchJson(key, signal));
 
-    const load = async () => {
-      setLoading(true);
-      setError(null);
-      setData(null);
-      try {
-        const response = await fetch(url, { signal: controller.signal });
-        if (!response.ok) {
-          const httpError = new Error(`HTTP ${response.status}`);
-          httpError.status = response.status;
-          throw httpError;
-        }
-        const json = await response.json();
-        setData(json);
-      } catch (err) {
-        if (err.name === 'AbortError') return;
-        setError(err);
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    };
+    run(controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setResult({ key, attempt, data, error: null });
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted && error.name !== 'AbortError') setResult({ key, attempt, data: null, error });
+      });
 
-    load();
     return () => controller.abort();
-  }, [url, attempt]);
+  }, [key, attempt]);
 
   const refetch = useCallback(() => setAttempt((n) => n + 1), []);
 
-  return { data, loading, error, refetch };
+  const setData = useCallback(
+    (update) => setResult((prev) => ({ ...prev, data: typeof update === 'function' ? update(prev.data) : update })),
+    []
+  );
+
+  const isCurrent = key !== null && result.key === key && result.attempt === attempt;
+
+  return {
+    data: isCurrent ? result.data : null,
+    loading: key !== null && !isCurrent,
+    error: isCurrent ? result.error : null,
+    refetch,
+    setData,
+  };
 }
 
 export default useFetch;

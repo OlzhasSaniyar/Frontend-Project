@@ -1,4 +1,3 @@
-// Тексты новых страниц (роутинг). Подключается в ui/ru.js
 export default {
   protectedRoute: { checking: 'Проверяем вход…' },
   home: {
@@ -104,7 +103,7 @@ export default {
     pageTitle: 'Вход — ELIZA;BETH',
     title: 'Вход в аккаунт',
     subtitle: 'Эта страница доступна только после входа',
-    plainSubtitle: 'Войдите, чтобы пользоваться избранным и профилем',
+    plainSubtitle: 'Войдите, чтобы оформлять заказы и заполнять анкеты плейтеста',
   },
   register: {
     pageTitle: 'Регистрация — ELIZA;BETH',
@@ -145,10 +144,8 @@ export default {
   profile: {
     pageTitle: 'Профиль — ELIZA;BETH',
     title: 'Профиль',
-    tabs: { overview: 'Обзор', favorites: 'Избранное', settings: 'Настройки' },
-    overview: { name: 'Имя', email: 'Почта', role: 'Роль', favorites: 'Предметов в избранном' },
-    favoritesEmpty: 'В избранном пока пусто. Загляните в вики и отметьте понравившиеся предметы.',
-    toCatalog: 'Открыть вики',
+    tabs: { overview: 'Обзор', orders: 'Заказы', forms: 'Анкеты', settings: 'Настройки' },
+    overview: { name: 'Имя', email: 'Почта', role: 'Роль', favorites: 'В избранном', admin: 'Администратор' },
     settings: {
       nameLabel: 'Отображаемое имя',
       save: 'Сохранить',

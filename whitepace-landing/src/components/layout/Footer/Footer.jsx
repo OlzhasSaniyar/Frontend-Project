@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Logo from '../../ui/Logo/Logo';
+import Logo from '../../common/Logo/Logo';
 import { useTheme } from '../../../context/ThemeContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import { socialLinks, logo, logoDark } from '../../../data/site';
@@ -17,9 +17,11 @@ function Footer() {
           <Logo src={currentLogo.src} altText={currentLogo.altText} width={currentLogo.width} height={currentLogo.height} />
         </Link>
         <ul className="footer__social footer__links">
-          <li><Link to="/catalog">{ui.footer.catalog}</Link></li>
+          <li><Link to="/wiki">{ui.footer.catalog}</Link></li>
+          <li><Link to="/products">{ui.footer.shop}</Link></li>
           <li><Link to="/forum">{ui.footer.forum}</Link></li>
           <li><Link to="/about">{ui.footer.about}</Link></li>
+          <li><Link to="/labs">{ui.footer.labs}</Link></li>
         </ul>
         <ul className="footer__social">
           {socialLinks.map((s) => (

@@ -1,0 +1,15 @@
+.playtest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.playtest-fill {
+  max-width: 720px;
+}
+
+.playtest-done {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}

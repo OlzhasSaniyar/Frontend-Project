@@ -1,30 +1,73 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
+import { useAuth } from './AuthContext';
 import { useLanguage } from './LanguageContext';
 import { useToast } from './ToastContext';
-import { readJson } from '../utils/storage';
+import useLocalStorage from '../hooks/useLocalStorage';
+import { favoritesApi } from '../services/api';
 import { format } from '../utils/localize';
 
 const FavoritesContext = createContext(null);
 
+const sameFavorite = (a, b) => a.kind === b.kind && a.refId === b.refId;
+
+const isValidFavorite = (f) => f !== null && typeof f === 'object' && typeof f.kind === 'string';
+
 export function FavoritesProvider({ children }) {
+  const { user, isAuthenticated } = useAuth();
   const { ui } = useLanguage();
   const { showToast } = useToast();
-  const [favoriteIds, setFavoriteIds] = useState(() => readJson('favorites', []));
+  const [storedGuest, setGuestFavorites] = useLocalStorage('favorites', []);
+  const [serverFavorites, setServerFavorites] = useState([]);
+  const userId = user?.id ?? null;
 
   useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favoriteIds));
-  }, [favoriteIds]);
+    if (userId === null) return undefined;
+    const controller = new AbortController();
+    favoritesApi
+      .list(controller.signal)
+      .then(setServerFavorites)
+      .catch(() => {});
+    return () => controller.abort();
+  }, [userId]);
 
-  const isFavorite = (id) => favoriteIds.includes(id);
+  const guestFavorites = useMemo(() => (Array.isArray(storedGuest) ? storedGuest.filter(isValidFavorite) : []), [storedGuest]);
+  const favorites = isAuthenticated ? serverFavorites : guestFavorites;
+  const setFavorites = isAuthenticated ? setServerFavorites : setGuestFavorites;
 
-  const toggleFavorite = (item) => {
-    const wasFavorite = isFavorite(item.id);
-    setFavoriteIds(wasFavorite ? favoriteIds.filter((id) => id !== item.id) : [...favoriteIds, item.id]);
-    showToast(format(wasFavorite ? ui.toast.removed : ui.toast.added, { title: item.title }));
-  };
+  const isFavorite = useCallback((kind, refId) => favorites.some((f) => sameFavorite(f, { kind, refId })), [favorites]);
 
-  const value = { favoriteIds, favoritesCount: favoriteIds.length, isFavorite, toggleFavorite };
+  const toggleFavorite = useCallback(
+    (kind, refId, title) => {
+      const target = { kind, refId };
+      const wasFavorite = favorites.some((f) => sameFavorite(f, target));
+      const apply = (shouldRemove) => (prev) =>
+        shouldRemove ? prev.filter((f) => !sameFavorite(f, target)) : [...prev.filter((f) => !sameFavorite(f, target)), target];
+
+      setFavorites(apply(wasFavorite));
+      showToast(format(wasFavorite ? ui.toast.removed : ui.toast.added, { title }));
+
+      if (!isAuthenticated) return;
+      const call = wasFavorite ? favoritesApi.remove(kind, refId) : favoritesApi.add(kind, refId);
+      call.catch(() => {
+        setFavorites(apply(!wasFavorite));
+        showToast(ui.toast.syncError);
+      });
+    },
+    [favorites, setFavorites, isAuthenticated, showToast, ui]
+  );
+
+  const value = useMemo(() => {
+    const idsOf = (kind) => favorites.filter((f) => f.kind === kind).map((f) => f.refId);
+    return {
+      favorites,
+      productIds: idsOf('product'),
+      itemIds: idsOf('item'),
+      favoritesCount: favorites.length,
+      isFavorite,
+      toggleFavorite,
+    };
+  }, [favorites, isFavorite, toggleFavorite]);
 
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;
 }

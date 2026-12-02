@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useLocation, useNavigate } from 'react-router-dom';
-import Panel from '../../ui/Panel/Panel';
-import Button from '../../ui/Button/Button';
+import Panel from '../../common/Panel/Panel';
+import Button from '../../common/Button/Button';
 import Comment from '../../blog/Comment/Comment';
 import CommentForm from '../../blog/CommentForm/CommentForm';
 import { useAuth } from '../../../context/AuthContext';
@@ -40,7 +40,7 @@ function CommentsSection({ id = 'forum', span = 4 }) {
       ) : (
         <div className="comments-login">
           <p>{t.loginRequired}</p>
-          <Button text={t.loginButton} variant="outline" onClick={() => navigate('/login', { state: { from: location } })} />
+          <Button variant="outline" onClick={() => navigate('/login', { state: { from: location } })}>{t.loginButton}</Button>
         </div>
       )}
     </Panel>

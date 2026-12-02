@@ -20,11 +20,13 @@
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   margin-left: auto;
+  flex-wrap: wrap;
 }
 
-.header__favorites {
+.header__counter {
+  white-space: nowrap;
   font-weight: 800;
   color: var(--accent);
   padding: 4px 10px;

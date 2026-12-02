@@ -22,7 +22,16 @@
 .user__info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 150px;
   line-height: 1.2;
+}
+
+.user__name,
+.user__role {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .user__name {
@@ -53,6 +62,13 @@
 .user__menu-label {
   color: var(--muted);
   font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.user__menu-roles {
+  color: var(--accent);
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
 }

@@ -1,10 +1,13 @@
 import pages from './pages.en';
+import shop from './shop.en';
 
 export default {
   ...pages,
+  ...shop,
   header: {
     home: 'Go to home',
     favorites: 'Favorites',
+    cart: 'Cart',
     themeLight: 'Light',
     themeDark: 'Dark',
     login: 'Log in',
@@ -16,15 +19,16 @@ export default {
   nav: {
     1: 'Home',
     2: 'Wiki',
-    3: 'Forum',
-    4: 'About',
-    5: 'Users',
-    6: 'Tasks',
+    3: 'Store',
+    4: 'Forum',
+    5: 'Playtest',
+    6: 'About',
   },
   user: {
     email: 'Email',
     profile: 'Profile',
-    favorites: 'Favorites',
+    orders: 'Orders',
+    forms: 'Playtest forms',
     settings: 'Settings',
   },
   hero: {
@@ -132,11 +136,16 @@ export default {
     toRegister: 'No account? Register',
     toLogin: 'Already have an account? Log in',
     defaultRole: 'Player',
-    demoNote: 'Demo mode: nothing is sent to a server.',
+    remember: 'Remember me',
+    reset: 'Reset',
     errors: {
       name: 'Enter a name (at least 2 characters)',
       email: 'Enter a valid email',
       password: 'Password must be at least 6 characters',
+      invalidCredentials: 'Wrong email or password',
+      emailTaken: 'This email is already registered',
+      network: 'The server is unavailable, try again later',
+      unknown: 'Something went wrong, try again',
     },
   },
   toast: {
@@ -144,11 +153,14 @@ export default {
     removed: '"{title}" removed from favorites',
     welcome: 'Welcome, {name}!',
     loggedOut: 'You have logged out',
+    syncError: 'Failed to sync favorites with the server',
   },
   footer: {
     copyright: '© 2026 ELIZA;BETH. All rights reserved',
     catalog: 'Wiki',
+    shop: 'Store',
     forum: 'Forum',
     about: 'About',
+    labs: 'Coursework',
   },
 };

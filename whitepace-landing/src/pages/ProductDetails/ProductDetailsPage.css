@@ -1,0 +1,25 @@
+.product-page {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  background: var(--paper);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.product-page__nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+.product-page__nav a:hover {
+  text-decoration: underline;
+}
+
+.product-page__nav [aria-current] {
+  color: var(--muted);
+}
+

@@ -1,0 +1,21 @@
+.product-filters {
+  display: grid;
+  gap: 18px;
+  padding: 16px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+}
+
+.product-filters__title {
+  font-size: 1.05rem;
+}
+
+.product-filters__price {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.product-filters .btn {
+  justify-self: start;
+}

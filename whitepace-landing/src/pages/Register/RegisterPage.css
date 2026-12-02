@@ -1,0 +1,9 @@
+.register-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.register-page__switch {
+  display: inline-block;
+  margin-top: 16px;
+}

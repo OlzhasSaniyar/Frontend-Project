@@ -1,14 +1,13 @@
 import PropTypes from 'prop-types';
-import Badge from '../../ui/Badge/Badge';
-import RatingStars from '../../ui/RatingStars/RatingStars';
-import FavoriteButton from '../../ui/FavoriteButton/FavoriteButton';
+import Badge from '../../common/Badge/Badge';
+import RatingStars from '../../common/RatingStars/RatingStars';
+import FavoriteButton from '../../common/FavoriteButton/FavoriteButton';
 import './ItemInfobox.css';
 
 const hideBrokenImage = (e) => {
   e.currentTarget.style.visibility = 'hidden';
 };
 
-// Правая колонка страницы предмета (как «инфобокс» на вики Terraria)
 function ItemInfobox({ item, categoryLabel, rows, isFavorite, onToggleFavorite, t }) {
   return (
     <aside className="infobox">

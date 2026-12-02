@@ -1,0 +1,30 @@
+.cart-summary {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-top: 6px solid var(--accent);
+}
+
+.cart-summary__count {
+  color: var(--muted);
+}
+
+.cart-summary__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+}
+
+.cart-summary__total strong {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+}
+
+.cart-summary__error {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.9rem;
+}

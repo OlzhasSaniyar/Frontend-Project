@@ -1,0 +1,54 @@
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.ui-kit {
+  display: grid;
+  gap: 28px;
+}
+
+.ui-kit__section {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 24px;
+  border-bottom: 2px dashed var(--paper-2);
+}
+
+.ui-kit__section > h2 {
+  font-size: 1.25rem;
+}
+
+.ui-kit__section > h2 small {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+.ui-kit__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.ui-kit__output {
+  padding: 8px 12px;
+  background: var(--paper-2);
+  border: 2px solid var(--border);
+  font-family: monospace;
+}
+
+.ui-kit__demo-layout .page-layout {
+  box-shadow: none;
+}
+
+.ui-kit__slot {
+  padding: 10px;
+  background: var(--card-bg);
+  border: 2px dashed var(--border);
+  font-weight: 700;
+  text-align: center;
+}

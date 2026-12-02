@@ -1,0 +1,37 @@
+.tabs {
+  display: grid;
+  gap: 16px;
+}
+
+.tabs__list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--border);
+}
+
+.tabs__tab {
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 16px;
+  margin-bottom: -2px;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid transparent;
+  border-bottom: none;
+  cursor: pointer;
+}
+
+.tabs__tab:hover {
+  color: var(--accent);
+}
+
+.tabs__tab--active {
+  background: var(--card-bg);
+  border-color: var(--border);
+  border-top: 4px solid var(--accent);
+}
+
+.tabs__panel {
+  min-width: 0;
+}

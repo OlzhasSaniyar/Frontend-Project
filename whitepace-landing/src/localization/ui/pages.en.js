@@ -1,4 +1,3 @@
-// Texts for the new (routed) pages. Imported by ui/en.js
 export default {
   protectedRoute: { checking: 'Checking your session…' },
   home: {
@@ -104,7 +103,7 @@ export default {
     pageTitle: 'Log in — ELIZA;BETH',
     title: 'Log in',
     subtitle: 'This page is only available after logging in',
-    plainSubtitle: 'Log in to use favorites and your profile',
+    plainSubtitle: 'Log in to place orders and fill in playtest forms',
   },
   register: {
     pageTitle: 'Sign up — ELIZA;BETH',
@@ -145,10 +144,8 @@ export default {
   profile: {
     pageTitle: 'Profile — ELIZA;BETH',
     title: 'Profile',
-    tabs: { overview: 'Overview', favorites: 'Favorites', settings: 'Settings' },
-    overview: { name: 'Name', email: 'Email', role: 'Role', favorites: 'Items in favorites' },
-    favoritesEmpty: 'Nothing here yet. Open the wiki and mark items you like.',
-    toCatalog: 'Open the wiki',
+    tabs: { overview: 'Overview', orders: 'Orders', forms: 'Forms', settings: 'Settings' },
+    overview: { name: 'Name', email: 'Email', role: 'Role', favorites: 'In favorites', admin: 'Administrator' },
     settings: {
       nameLabel: 'Display name',
       save: 'Save',

@@ -6,7 +6,6 @@ const hideBrokenImage = (e) => {
   e.currentTarget.style.visibility = 'hidden';
 };
 
-// Таблица «Результат / Ингредиенты / Станция». Ингредиенты — ссылки на страницы предметов
 function RecipeTable({ result, ingredients, stationLabel, t }) {
   return (
     <div className="recipe-wrap">
@@ -30,7 +29,7 @@ function RecipeTable({ result, ingredients, stationLabel, t }) {
               <ul className="recipe__list">
                 {ingredients.map((ing) => (
                   <li key={ing.item.id}>
-                    <Link className="recipe__item recipe__link" to={`/item/${ing.item.id}`}>
+                    <Link className="recipe__item recipe__link" to={`/wiki/${ing.item.id}`}>
                       <img src={ing.item.imageUrl} alt="" width="32" height="32" onError={hideBrokenImage} />
                       {ing.item.title}
                       {ing.amount > 1 && <span className="recipe__amount"> ({ing.amount})</span>}

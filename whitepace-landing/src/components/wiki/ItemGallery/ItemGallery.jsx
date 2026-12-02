@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import Modal from '../../ui/Modal/Modal';
+import Modal from '../../common/Modal/Modal';
 import './ItemGallery.css';
 
-// Галерея артов: картинки, которые не загрузились, просто скрываются
 function ItemGallery({ images, title, t }) {
   const [failed, setFailed] = useState([]);
   const [openedSrc, setOpenedSrc] = useState(null);
@@ -22,7 +21,7 @@ function ItemGallery({ images, title, t }) {
           </li>
         ))}
       </ul>
-      <Modal isOpen={openedSrc !== null} title={title} onClose={() => setOpenedSrc(null)} t={t.modal}>
+      <Modal isOpen={openedSrc !== null} title={title} onClose={() => setOpenedSrc(null)}>
         {openedSrc && <img className="gallery__full" src={openedSrc} alt={title} />}
       </Modal>
     </>

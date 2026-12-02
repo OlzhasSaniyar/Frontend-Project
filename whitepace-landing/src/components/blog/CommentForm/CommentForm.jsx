@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import Button from '../../ui/Button/Button';
+import Button from '../../common/Button/Button';
 import './CommentForm.css';
 
 function CommentForm({ onSubmit, maxLength = 200, t }) {
@@ -27,7 +27,7 @@ function CommentForm({ onSubmit, maxLength = 200, t }) {
         <span className="comment-form__counter">
           {text.length} / {maxLength}
         </span>
-        <Button text={t.send} isDisabled={!text.trim()} />
+        <Button type="submit" disabled={!text.trim()}>{t.send}</Button>
       </div>
     </form>
   );

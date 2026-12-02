@@ -1,0 +1,39 @@
+.status {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 36px 16px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.status--loading {
+  grid-auto-flow: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.status--error {
+  color: var(--red);
+}
+
+.status__spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--paper-2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: status-spin 0.8s linear infinite;
+}
+
+.status__icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+@keyframes status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

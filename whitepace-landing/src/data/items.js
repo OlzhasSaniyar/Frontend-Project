@@ -1,6 +1,5 @@
 export const categories = ['all', 'weapon', 'armor', 'utility', 'enemy', 'character'];
 
-// Картинки лежат в public/images/<папка>/<Имя>.png — см. public/images/README.md
 export const items = [
   { id: 1, imageUrl: '/images/items/BALLS.png', rating: 0, reviewsCount: 0, category: 'weapon', badgeColor: 'red', isLocked: false },
   { id: 2, imageUrl: '/images/items/BigSword.png', rating: 0, reviewsCount: 0, category: 'weapon', badgeColor: 'yellow', isLocked: false },

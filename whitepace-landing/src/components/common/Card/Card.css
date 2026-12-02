@@ -1,0 +1,65 @@
+.ui-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.ui-card__media {
+  border-bottom: 2px solid var(--border);
+  background: var(--paper-2);
+}
+
+.ui-card__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 12px;
+  image-rendering: pixelated;
+}
+
+.ui-card__body {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  align-content: start;
+}
+
+.ui-card__title {
+  font-size: 1.05rem;
+}
+
+.ui-card__subtitle {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.ui-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 2px dashed var(--paper-2);
+}
+
+.ui-card--small .ui-card__body,
+.ui-card--small .ui-card__footer {
+  padding: 10px;
+}
+
+.ui-card--medium .ui-card__body,
+.ui-card--medium .ui-card__footer {
+  padding: 14px;
+}
+
+.ui-card--large .ui-card__body,
+.ui-card--large .ui-card__footer {
+  padding: 22px;
+}
+
+.ui-card--large .ui-card__title {
+  font-size: 1.4rem;
+}

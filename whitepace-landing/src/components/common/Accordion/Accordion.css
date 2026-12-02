@@ -1,0 +1,43 @@
+.accordion {
+  display: grid;
+  gap: 8px;
+}
+
+.accordion__item {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+}
+
+.accordion__item--open {
+  border-left: 6px solid var(--accent);
+}
+
+.accordion__heading {
+  font-size: 1rem;
+}
+
+.accordion__title {
+  font: inherit;
+  font-weight: 700;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: none;
+  border: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion__icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.accordion__content {
+  padding: 0 14px 14px;
+  color: var(--muted);
+}

@@ -1,0 +1,21 @@
+.cart-page {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.cart-faq {
+  display: grid;
+  gap: 12px;
+}
+
+.cart-faq h2 {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .cart-page {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,10 +1,13 @@
 import pages from './pages.ru';
+import shop from './shop.ru';
 
 export default {
   ...pages,
+  ...shop,
   header: {
     home: 'На главную',
     favorites: 'Избранное',
+    cart: 'Корзина',
     themeLight: 'Светлая',
     themeDark: 'Тёмная',
     login: 'Войти',
@@ -16,15 +19,16 @@ export default {
   nav: {
     1: 'Главная',
     2: 'Вики',
-    3: 'Форум',
-    4: 'О проекте',
-    5: 'Участники',
-    6: 'Задачи',
+    3: 'Магазин',
+    4: 'Форум',
+    5: 'Плейтест',
+    6: 'О проекте',
   },
   user: {
     email: 'Почта',
     profile: 'Профиль',
-    favorites: 'Избранное',
+    orders: 'Заказы',
+    forms: 'Анкеты плейтеста',
     settings: 'Настройки',
   },
   hero: {
@@ -132,11 +136,16 @@ export default {
     toRegister: 'Нет аккаунта? Зарегистрироваться',
     toLogin: 'Уже есть аккаунт? Войти',
     defaultRole: 'Игрок',
-    demoNote: 'Демо-режим: данные не отправляются на сервер.',
+    remember: 'Запомнить меня',
+    reset: 'Сбросить',
     errors: {
       name: 'Введите имя (минимум 2 символа)',
       email: 'Введите корректную почту',
       password: 'Пароль — минимум 6 символов',
+      invalidCredentials: 'Неверная почта или пароль',
+      emailTaken: 'Эта почта уже зарегистрирована',
+      network: 'Сервер недоступен, попробуйте позже',
+      unknown: 'Что-то пошло не так, попробуйте ещё раз',
     },
   },
   toast: {
@@ -144,11 +153,14 @@ export default {
     removed: '«{title}» убран из избранного',
     welcome: 'Добро пожаловать, {name}!',
     loggedOut: 'Вы вышли из аккаунта',
+    syncError: 'Не удалось синхронизировать избранное с сервером',
   },
   footer: {
     copyright: '© 2026 ELIZA;BETH. Все права защищены',
     catalog: 'Вики',
+    shop: 'Магазин',
     forum: 'Форум',
     about: 'О проекте',
+    labs: 'Учебные работы',
   },
 };

@@ -1,0 +1,71 @@
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.field__control {
+  font: inherit;
+  width: 100%;
+  padding: 9px 12px;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+textarea.field__control {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.field__control:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.field__control--error {
+  border-color: var(--red);
+}
+
+.field__hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.field__error {
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.choice-group {
+  display: grid;
+  gap: 6px;
+  border: none;
+}
+
+.choice-group legend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import Button from '../../ui/Button/Button';
+import Button from '../../common/Button/Button';
 import { getTimeLeft, formatCountdown } from '../../../utils/formatCountdown';
 import './HeroSection.css';
 
@@ -25,7 +25,7 @@ function HeroSection({ heading, subheading, buttonText, deadline, timerPrefix, t
           timerDone
         )}
       </p>
-      <Button text={buttonText} onClick={() => {}} />
+      <Button onClick={() => {}}>{buttonText}</Button>
     </section>
   );
 }

@@ -1,0 +1,46 @@
+.search-input {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.search-input__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.search-input__box {
+  position: relative;
+  display: block;
+}
+
+.search-input__icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+.search-input__control {
+  font: inherit;
+  width: 100%;
+  padding: 9px 12px 9px 34px;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.search-input__control:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.search-input__hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}

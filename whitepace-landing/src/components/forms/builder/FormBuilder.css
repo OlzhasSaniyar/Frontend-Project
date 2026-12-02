@@ -1,0 +1,140 @@
+.builder__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.builder__top .tabs__list {
+  flex: 1;
+}
+
+.builder {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.builder__editor {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.builder__fields {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.field-editor {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+}
+
+.field-editor__index {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-weight: 800;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 2px solid var(--border);
+}
+
+.field-editor__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.field-editor__options {
+  grid-column: 1 / -1;
+}
+
+.field-editor__side {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+  padding-top: 24px;
+}
+
+.builder__add {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+  padding: 12px;
+  border: 2px dashed var(--border);
+}
+
+.builder__live {
+  position: sticky;
+  top: 90px;
+  padding: 16px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+}
+
+.builder__preview {
+  max-width: 640px;
+}
+
+.form-preview {
+  display: grid;
+  gap: 14px;
+}
+
+.form-preview__title {
+  font-size: 1.3rem;
+}
+
+.form-preview__form {
+  display: grid;
+  gap: 14px;
+}
+
+.form-preview__result,
+.form-preview__structure {
+  padding: 12px;
+  background: var(--paper-2);
+  border: 2px solid var(--border);
+  overflow-x: auto;
+  font-size: 0.82rem;
+}
+
+.form-preview__result h4 {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 1000px) {
+  .builder {
+    grid-template-columns: 1fr;
+  }
+
+  .builder__live {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .field-editor,
+  .field-editor__grid,
+  .builder__add {
+    grid-template-columns: 1fr;
+  }
+
+  .field-editor__side {
+    justify-items: start;
+    padding-top: 0;
+  }
+}
